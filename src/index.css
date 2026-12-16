@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #fbfbfa;
+  --color-surface: #ffffff;
+  --color-ink: #111111;
+  --color-muted: #787774;
+  --color-border: #eaeaea;
+  --color-accent: #2563eb;
+  --color-accent-deep: #1d4ed8;
+  --color-accent-wash: #eff6ff;
+  --color-subtle: #f4f4f3;
+
+  --animate-line-shadow: line-shadow 15s linear infinite;
+}
+
+@keyframes line-shadow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100% -100%;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+  }
+}
+
+/* Signature line-shadow utility matching aayush-vaghela.vercel.app */
+.line-shadow-text {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+}
+
+.line-shadow-text::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0.045em;
+  top: 0.045em;
+  z-index: -10;
+  background-image: linear-gradient(
+    45deg,
+    transparent 45%,
+    var(--shadow-color, #2563eb) 45%,
+    var(--shadow-color, #2563eb) 55%,
+    transparent 0
+  );
+  background-size: 0.06em 0.06em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: line-shadow 15s linear infinite;
+}
+
+/* Hide scrollbars cleanly where desired */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
