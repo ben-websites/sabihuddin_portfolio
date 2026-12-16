@@ -1,8 +1,8 @@
 import {
   addDoc,
   collection,
-  deleteDoc,
   doc,
+  getDoc,
   getDocs,
   orderBy,
   query,
@@ -13,10 +13,35 @@ import {
 import { db } from '../firebase';
 
 export const COLLECTIONS = {
+  SITE_CONFIG: 'siteConfig',
   WEB_PROJECTS: 'webProjects',
   GRAPHICS_WORKS: 'graphicsWorks',
   INQUIRIES: 'inquiries',
 };
+
+/**
+ * Fetch Sabih's editable personal info profile from Firestore (siteConfig/profile).
+ */
+export async function fetchSiteProfile() {
+  const snap = await getDoc(doc(db, COLLECTIONS.SITE_CONFIG, 'profile'));
+  return snap.exists() ? snap.data() : null;
+}
+
+/**
+ * Save Sabih's personal info updates straight to Cloud Firestore (no Express).
+ */
+export async function saveSiteProfile(profileData) {
+  const ref = doc(db, COLLECTIONS.SITE_CONFIG, 'profile');
+  await setDoc(
+    ref,
+    {
+      ...profileData,
+      updatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  );
+  return profileData;
+}
 
 /**
  * Fetch all web development projects from Cloud Firestore ordered by sortOrder.
@@ -53,7 +78,7 @@ export async function submitInquiry({ name, email, track, message }) {
 }
 
 /**
- * Fetch all visitor inquiries (used in Firebase Studio dashboard).
+ * Fetch all visitor inquiries (used in Admin Panel).
  */
 export async function fetchInquiries() {
   const q = query(collection(db, COLLECTIONS.INQUIRIES), orderBy('createdAt', 'desc'));
@@ -62,55 +87,7 @@ export async function fetchInquiries() {
 }
 
 /**
- * Create or update a Web Development project document in Firestore.
- */
-export async function upsertWebProject(slug, data) {
-  const ref = doc(db, COLLECTIONS.WEB_PROJECTS, slug);
-  await setDoc(
-    ref,
-    {
-      ...data,
-      slug,
-      updatedAt: serverTimestamp(),
-    },
-    { merge: true }
-  );
-  return { id: slug, ...data };
-}
-
-/**
- * Delete a Web Development project document in Firestore.
- */
-export async function deleteWebProject(slug) {
-  await deleteDoc(doc(db, COLLECTIONS.WEB_PROJECTS, slug));
-}
-
-/**
- * Create or update a Graphics Work document in Firestore.
- */
-export async function upsertGraphicsWork(slug, data) {
-  const ref = doc(db, COLLECTIONS.GRAPHICS_WORKS, slug);
-  await setDoc(
-    ref,
-    {
-      ...data,
-      slug,
-      updatedAt: serverTimestamp(),
-    },
-    { merge: true }
-  );
-  return { id: slug, ...data };
-}
-
-/**
- * Delete a Graphics Work document in Firestore.
- */
-export async function deleteGraphicsWork(slug) {
-  await deleteDoc(doc(db, COLLECTIONS.GRAPHICS_WORKS, slug));
-}
-
-/**
- * Mark an inquiry as read/archived in Firestore.
+ * Mark an inquiry as reviewed/new in Firestore.
  */
 export async function updateInquiryStatus(id, status) {
   await updateDoc(doc(db, COLLECTIONS.INQUIRIES, id), { status });

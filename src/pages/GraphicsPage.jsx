@@ -371,7 +371,7 @@ export function GraphicsPage() {
                 type="button"
                 onClick={() => setLightboxArt(null)}
                 aria-label="Close preview"
-                className="absolute right-3 top-3 z-20 flex size-9 items-center justify-center rounded-full border border-border bg-white/95 text-ink shadow-xs hover:text-accent"
+                className="absolute right-3 top-3 z-20 flex size-9 items-center justify-center rounded-full border border-border bg-surface/95 text-ink shadow-xs hover:text-accent"
               >
                 <X className="size-4" />
               </button>
@@ -403,7 +403,10 @@ export function GraphicsPage() {
               </div>
 
               {/* Metadata drawer */}
-              <div className="flex flex-col justify-between overflow-y-auto p-6">
+              <div
+                data-lenis-prevent
+                className="flex flex-col justify-between overflow-y-auto p-6"
+              >
                 <div>
                   <div className="flex flex-wrap items-center gap-2 pr-8">
                     <span className="rounded-full bg-accent-wash px-2.5 py-0.5 font-mono text-[11px] text-accent-deep">
@@ -475,7 +478,7 @@ export function GraphicsPage() {
                   <Link
                     to={`/graphics/${lightboxArt.slug}`}
                     onClick={() => setLightboxArt(null)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-white hover:bg-black"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-cta-bg px-4 py-2 text-xs font-medium text-cta-fg hover:bg-cta-hover"
                   >
                     Full artwork page
                     <ArrowUpRight className="size-3.5" />

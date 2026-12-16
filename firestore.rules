@@ -1,7 +1,12 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Public read-only portfolio collections; only signed-in admin can edit
+    // Public read-only site personal info & portfolio collections; only signed-in admin can edit
+    match /siteConfig/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
     match /webProjects/{docId} {
       allow read: if true;
       allow write: if request.auth != null;

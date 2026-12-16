@@ -1,20 +1,54 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #fbfbfa;
-  --color-surface: #ffffff;
-  --color-ink: #111111;
-  --color-muted: #787774;
-  --color-border: #eaeaea;
-  --color-accent: #2563eb;
-  --color-accent-deep: #1d4ed8;
-  --color-accent-wash: #eff6ff;
-  --color-subtle: #f4f4f3;
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-ink: var(--theme-ink);
+  --color-muted: var(--theme-muted);
+  --color-border: var(--theme-border);
+  --color-accent: var(--theme-accent);
+  --color-accent-deep: var(--theme-accent-deep);
+  --color-accent-wash: var(--theme-accent-wash);
+  --color-subtle: var(--theme-subtle);
+  --color-cta-bg: var(--theme-cta-bg);
+  --color-cta-fg: var(--theme-cta-fg);
+  --color-cta-hover: var(--theme-cta-hover);
 
   --animate-line-shadow: line-shadow 15s linear infinite;
+}
+
+:root {
+  --theme-canvas: #f7f7f5;
+  --theme-surface: #ffffff;
+  --theme-ink: #111111;
+  --theme-muted: #686764;
+  --theme-border: #e4e4e1;
+  --theme-accent: #2563eb;
+  --theme-accent-deep: #1d4ed8;
+  --theme-accent-wash: #eff6ff;
+  --theme-subtle: #f1f1ef;
+  --theme-cta-bg: #111111;
+  --theme-cta-fg: #ffffff;
+  --theme-cta-hover: #000000;
+}
+
+.dark {
+  --theme-canvas: #09090b;
+  --theme-surface: #121217;
+  --theme-ink: #fafafa;
+  --theme-muted: #9ca3af;
+  --theme-border: #262630;
+  --theme-accent: #3b82f6;
+  --theme-accent-deep: #93c5fd;
+  --theme-accent-wash: rgba(59, 130, 246, 0.16);
+  --theme-subtle: #1b1b22;
+  --theme-cta-bg: #fafafa;
+  --theme-cta-fg: #09090b;
+  --theme-cta-hover: #ffffff;
 }
 
 @keyframes line-shadow {
@@ -29,16 +63,29 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
-    scroll-behavior: smooth;
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   body {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
     font-size: 1rem;
     line-height: 1.75;
     overflow-x: hidden;
@@ -48,9 +95,13 @@
     background-color: #dbeafe;
     color: #1d4ed8;
   }
+
+  .dark ::selection {
+    background-color: rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+  }
 }
 
-/* Signature line-shadow utility matching aayush-vaghela.vercel.app */
 .line-shadow-text {
   position: relative;
   z-index: 0;
@@ -77,7 +128,6 @@
   animation: line-shadow 15s linear infinite;
 }
 
-/* Hide scrollbars cleanly where desired */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

@@ -78,11 +78,14 @@ export function WebDevelopmentPage() {
             Full-stack systems, storefronts &amp; upcoming builds.
           </h1>
           <p className="mt-4 max-w-[66ch] text-base leading-relaxed text-muted">
-            Every web application I&apos;ve built and architected — from role-based management
-            platforms and e-commerce stores to upcoming builds like{' '}
+            Production client websites and full-stack platforms — including{' '}
+            <strong className="font-medium text-ink">Sports Hub</strong>,{' '}
+            <strong className="font-medium text-ink">Tawakkal Engineering</strong>,{' '}
+            <strong className="font-medium text-ink">SmartSociety</strong>, and{' '}
+            <strong className="font-medium text-ink">Pak Sheerazi</strong> with live links and real
+            UI previews — alongside upcoming builds like{' '}
             <strong className="font-medium text-ink">Computer Lab Management</strong> and{' '}
             <strong className="font-medium text-ink">Cricket Matches Record Simulation</strong>.
-            Click any project to read its full technical breakdown.
           </p>
         </Reveal>
 
@@ -114,10 +117,7 @@ export function WebDevelopmentPage() {
         <div className="mt-10 space-y-6">
           {filtered.map((proj, idx) => (
             <Reveal key={proj.slug} delay={0.04 * idx} className="group">
-              <Link
-                to={`/project/${proj.slug}`}
-                className="grid gap-6 rounded-2xl border border-border bg-surface p-5 transition-[transform,box-shadow,border-color] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:border-accent/35 group-hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] md:grid-cols-[1.1fr_1.15fr] md:items-center md:p-6"
-              >
+              <div className="grid gap-6 rounded-2xl border border-border bg-surface p-5 transition-[transform,box-shadow,border-color] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:border-accent/35 group-hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] md:grid-cols-[1.1fr_1.15fr] md:items-center md:p-6">
                 {/* Text Side */}
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -136,9 +136,11 @@ export function WebDevelopmentPage() {
                     </span>
                   </div>
 
-                  <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-ink">
-                    {proj.title}
-                  </h2>
+                  <Link to={`/project/${proj.slug}`}>
+                    <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-ink transition-colors hover:text-accent">
+                      {proj.title}
+                    </h2>
+                  </Link>
                   <p className="mt-0.5 text-sm font-medium text-muted">{proj.subtitle}</p>
 
                   <p className="mt-3 text-sm leading-relaxed text-ink">{proj.summary}</p>
@@ -168,30 +170,50 @@ export function WebDevelopmentPage() {
                     ))}
                   </div>
 
-                  <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
-                    {proj.status === 'Coming Soon'
-                      ? 'Explore blueprint & roadmap'
-                      : 'Read full case study'}
-                    <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <Link
+                      to={`/project/${proj.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                    >
+                      {proj.status === 'Coming Soon'
+                        ? 'Explore blueprint & roadmap'
+                        : 'Read full case study'}
+                      <ArrowUpRight className="size-4" />
+                    </Link>
+
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-cta-bg px-4 py-1.5 text-xs font-medium text-cta-fg transition-colors hover:bg-cta-hover"
+                      >
+                        Open live site
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
 
                 {/* Preview Image Side */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas">
+                <Link
+                  to={`/project/${proj.slug}`}
+                  className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas"
+                >
                   <img
                     src={proj.coverUrl}
-                    alt={`${proj.title} UI preview`}
+                    alt={`${proj.title} live UI preview`}
                     loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   {proj.status === 'Coming Soon' && (
-                    <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-white/95 px-3 py-1 font-mono text-[11px] font-medium text-accent-deep shadow-xs backdrop-blur-sm">
+                    <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/95 px-3 py-1 font-mono text-[11px] font-medium text-accent-deep shadow-xs backdrop-blur-sm">
                       <Sparkles className="size-3" />
                       Planned Build · Architecture Ready
                     </div>
                   )}
-                </div>
-              </Link>
+                </Link>
+              </div>
             </Reveal>
           ))}
         </div>

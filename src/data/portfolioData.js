@@ -3,21 +3,30 @@ export const PROFILE = {
   lastName: 'Uddin',
   fullName: 'Sabih Uddin Qureshi',
   headline: 'Full-Stack Web Developer, Website Manager & Graphic Designer',
+  badgeText: 'Karachi, Pakistan · Web Dev & Graphic Design',
   location: 'Karachi, Pakistan',
   address: 'House# T-205, T Area, Korangi #2, Karachi, Pakistan',
   email: 'sabihuddin309@gmail.com',
-  phoneDisplay: '+92 324 2244688',
+  secondaryEmail: 'sabihuddin316@gmail.com',
+  emails: ['sabihuddin309@gmail.com', 'sabihuddin316@gmail.com'],
+  phoneDisplay: '03242244688',
   phoneRaw: '+923242244688',
+  secondaryPhoneDisplay: '03167394042',
+  secondaryPhoneRaw: '+923167394042',
+  phones: [
+    { display: '03242244688', href: 'tel:+923242244688' },
+    { display: '03167394042', href: 'tel:+923167394042' },
+  ],
   github: 'https://github.com/ben-websites',
   linkedin: 'https://www.linkedin.com/in/sabih-uddin-86aa4837a',
   portraitUrl:
     'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797417846/sabih-portfolio/profile/sabih-portrait.jpg',
   shortBio:
-    'Full-stack web developer, website manager, and visual graphic designer in Karachi, Pakistan. I build database-driven React, Node.js, PHP/Laravel, and Firebase applications — alongside commercial product posters, outdoor billboards, brand visuals, and cinematic movie key art.',
+    'Full-stack web developer, website manager, and visual graphic designer in Karachi, Pakistan. I build production React, Node.js, PostgreSQL, PHP/Laravel, and Firebase platforms — including Sports Hub, Tawakkal Engineering, SmartSociety, and Pak Sheerazi — alongside commercial posters, billboards, and movie key art.',
   aboutExtended:
     'Comfortable taking products end-to-end from visual direction and responsive React interfaces to REST APIs, database schemas, authentication, e-commerce workflows, testing, and deployment. On the visual side, I craft high-impact Photoshop composites, social ad creatives, OOH highway billboards, brand identities, and theatrical thriller posters.',
   stats: [
-    '6 web systems & builds',
+    '9 web builds (5 live)',
     '20+ graphic design works',
     'Full-stack + Photoshop',
     'React · Firebase · SQL · MongoDB',
@@ -55,12 +64,12 @@ export const SKILLS_MATRIX = [
     category: 'DATABASES & CLOUD',
     items: [
       'Firebase / Cloud Firestore',
+      'PostgreSQL',
       'MongoDB',
       'MySQL',
       'SQL',
       'Cloudinary CDN',
       'Database Design',
-      'Data Integration',
     ],
   },
   {
@@ -172,26 +181,95 @@ export const STRENGTHS = [
 
 export const DEFAULT_WEB_PROJECTS = [
   {
+    slug: 'sports-hub',
+    title: 'Sports Hub',
+    subtitle: 'Multi-Club Sports Management Platform',
+    badge: 'Live · Multi-Club',
+    status: 'Shipped',
+    category: 'Full-Stack Platform',
+    year: '2026',
+    featured: true,
+    sortOrder: 1,
+    coverUrl:
+      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457354/sabih-portfolio/projects/live-sportshub.png',
+    summary:
+      'Connected multi-club sports management platform running memberships, monthly fee vouchers, payment receipt verification, coaching schedules, attendance, arenas, and tournaments — giving members one unified login across clubs.',
+    problem:
+      'Local sports clubs track monthly fees in paper books, verify bank receipts over scattered chats, and struggle to manage multi-sport memberships, coaching attendance, and tournament schedules under isolated club records.',
+    solution:
+      'Built a production full-stack platform with strict per-club data isolation, automated fee ledgers and receipt verification (stored durably on Cloudinary), role-based dashboards for Club Admins, Coaches, and Members, plus live public discovery across 47+ sports.',
+    architecture:
+      'React 19 + Tailwind CSS v4 frontend deployed on Vercel communicating with a relational PostgreSQL + Express REST API backend, JWT authentication, and Cloudinary receipt/club-logo storage.',
+    techStack: ['React', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Cloudinary', 'JWT Auth'],
+    roles: [
+      'Super Admin & Club Owner — Club onboarding, membership plan pricing, fee approval & arena scheduling',
+      'Coach Workspace — Squad rosters, training attendance tracking & event coordination',
+      'Member Portal — Club discovery, plan enrollment, fee voucher & receipt uploads, tournament registration',
+    ],
+    highlights: [
+      'Multi-club architecture with isolated data per sports club and live public stats',
+      'Complete fee voucher, fine, and Cloudinary-backed payment receipt verification ledger',
+      'Covers 47+ sports offerings, memberships, coaching rosters, attendance, and upcoming events',
+      'Full Light & Dark theme support with responsive mobile-first design',
+    ],
+    githubUrl: 'https://github.com/ben-websites/sports-club-management',
+    liveUrl: 'https://sportshub-five.vercel.app',
+  },
+  {
+    slug: 'tawakkal-engineering',
+    title: 'Tawakkal Engineering',
+    subtitle: 'Bilingual Construction, Petrol Pump, Electrical & Solar Platform',
+    badge: 'Live · Client Site',
+    status: 'Shipped',
+    category: 'Client Production',
+    year: '2026',
+    featured: true,
+    sortOrder: 2,
+    coverUrl:
+      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457355/sabih-portfolio/projects/live-tawakkal-engineering.png',
+    summary:
+      'Production corporate platform and zero-Express admin CMS for a Karachi engineering firm covering turnkey OMC petrol pump construction & calibration, civil residences, electrical power rooms, and Inverex lithium solar systems.',
+    problem:
+      'Engineering and contracting firms need a credible, fast-loading bilingual web presence showcasing real site photography and BOQ discipline, paired with an easy dashboard to upload project photos and manage quote requests without paying for backend servers.',
+    solution:
+      'Engineered an editorial bilingual (English + Urdu RTL) React website backed directly by Firebase Authentication, Cloud Firestore, and Cloudinary CDN — hosting 60+ authentic site photos and a private admin panel for projects, gallery uploads, and site-visit quotes.',
+    architecture:
+      'Zero-Express React 19 + Vite + Tailwind CSS v4 + Motion + i18next (EN/UR) frontend synced directly with Cloud Firestore collections and direct browser-to-Cloudinary unsigned media uploads.',
+    techStack: ['React', 'Tailwind CSS', 'Firebase', 'Firestore', 'Cloudinary', 'i18next EN/UR'],
+    roles: [
+      'Public Bilingual Site — Interactive divisions showcase, 60+ real site photo gallery, FAQs & quote booking',
+      'Private Admin Dashboard — Firebase Auth login, direct Cloudinary photo/project publishing & quote management',
+    ],
+    highlights: [
+      'Full English & Urdu (RTL) bilingual interface with smooth scroll and editorial typography',
+      '60+ real construction, petrol pump, electrical & solar site photos optimized via Cloudinary CDN',
+      'Zero-Express architecture powered purely by Firebase Auth + Cloud Firestore + Cloudinary',
+      'Instant site-visit quote workflow and WhatsApp direct dispatch integration',
+    ],
+    githubUrl: 'https://github.com/ben-websites/tawakkal-engineering-frontend',
+    liveUrl: 'https://tawakkalengineering.vercel.app',
+  },
+  {
     slug: 'smartsociety',
     title: 'SmartSociety',
     subtitle: 'Housing Society Management System',
-    badge: '4 Role Panels',
+    badge: 'Live · 4 Portals',
     status: 'Shipped',
     category: 'Full-Stack Platform',
     year: '2025',
     featured: true,
-    sortOrder: 1,
+    sortOrder: 3,
     coverUrl:
-      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797418455/sabih-portfolio/projects/project-smartsociety.jpg',
+      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457357/sabih-portfolio/projects/live-smartsociety.png',
     summary:
-      'Role-based residential management platform uniting Admin, Staff, Guard, and Resident portals with real-time complaints, gate visitor logs, maintenance tracking, notices, and security workflows.',
+      'Connected residential management platform bringing Residents, Administration, Security Guards, and Maintenance Staff together across 4 dedicated portals and 8+ core operational modules.',
     problem:
-      'Housing societies typically manage visitor gates on paper registers, broadcast notices in scattered WhatsApp groups, and lose track of resident maintenance requests across shifts.',
+      'Housing societies typically manage visitor gates on paper registers, broadcast notices in scattered WhatsApp groups, and lose track of resident maintenance complaints across shifts.',
     solution:
-      'Engineered a unified role-based platform where Admins publish society notices and manage accounts, Guards log and verify visitors in real time, Staff resolve assigned maintenance tickets, and Residents submit complaints or view announcements from one clean dashboard.',
+      'Engineered a unified role-based platform where Admins publish society notices and manage accounts, Guards log and verify visitors in real time, Staff resolve assigned maintenance tickets, and Residents submit complaints or view announcements from one connected dashboard.',
     architecture:
-      'Modular React frontend segmented by role-protected routes, integrated with RESTful backend APIs, Firestore/MongoDB collections for complaints, visitor passes, maintenance billing, and role-scoped authentication.',
-    techStack: ['React', 'Node.js', 'Express', 'Firestore', 'MongoDB', 'Role-Based Auth'],
+      'Modular React frontend segmented by role-protected routes, integrated with RESTful backend APIs and Firestore/Firebase collections for complaints, visitor passes, maintenance workflows, notices, and authentication.',
+    techStack: ['React', 'Node.js', 'Firebase', 'Firestore', 'Role-Based Auth', 'Tailwind CSS'],
     roles: [
       'Admin Portal — Society oversight, resident onboarding, staff assignment, notices & analytics',
       'Staff Panel — Assigned maintenance requests, live status updates & resolution logs',
@@ -199,48 +277,81 @@ export const DEFAULT_WEB_PROJECTS = [
       'Resident Dashboard — Complaint filing, maintenance history, visitor pre-approval & notices',
     ],
     highlights: [
-      'Four distinct authenticated role dashboards with scoped permissions',
+      'Four distinct authenticated role portals with 8+ core residential management modules',
       'End-to-end complaint lifecycle from resident submission to staff resolution',
       'Digital visitor entry & gate security workflow replacing manual registers',
-      'Centralized community notice board and maintenance schedule tracking',
+      'Live deployed production showcase with built-in interactive user guide',
     ],
-    githubUrl: 'https://github.com/ben-websites',
-    liveUrl: '',
+    githubUrl: 'https://github.com/ben-websites/smart-society-management',
+    liveUrl: 'https://smartsociety309.vercel.app',
+  },
+  {
+    slug: 'pak-sheerazi',
+    title: 'Pak Sheerazi',
+    subtitle: '24/7 Water Tanker & Bulk Supply Logistics Platform',
+    badge: 'Live · Client Site',
+    status: 'Shipped',
+    category: 'Client Production',
+    year: '2026',
+    featured: true,
+    sortOrder: 4,
+    coverUrl:
+      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457357/sabih-portfolio/projects/live-paksheerazi.png',
+    summary:
+      'Full-featured water tanker dispatch, rate-calculator, and fleet booking platform for Pak Sheerazi & Sons — managing 40+ company-owned tankers (1,000 to 10,000 gallons) across Karachi with live order tracking and admin dispatch.',
+    problem:
+      'Bulk water tanker customers and industrial contractors across Karachi lacked transparent area-wise pricing, instant online bowser booking, and real-time dispatch tracking for urgent 24/7 water deliveries.',
+    solution:
+      'Developed a responsive React + Firebase web application featuring one-click tanker booking modals, area-by-area rate tables, fleet capacity specs, live tanker order tracking, customer order history, and an admin dispatch console.',
+    architecture:
+      'React 19 + Vite + Tailwind CSS frontend powered by Firebase Authentication and Cloud Firestore for real-time booking orders, dispatch status tracking, customer accounts, and WhatsApp instant confirmation.',
+    techStack: ['React', 'Firebase', 'Firestore', 'Tailwind CSS', 'Live Tracking', 'Admin Dispatch'],
+    roles: [
+      'Customer Portal — Instant tanker booking modal, zone rate tables, live tanker tracking & order history',
+      'Fleet & Services Showcase — 40+ rigid tanker specs (1,000–10,000 gal), water quality testing & KW&SB credentials',
+      'Admin Dispatch Panel — Live incoming booking queue, tanker assignment & delivery status updates',
+    ],
+    highlights: [
+      'Built for a real KW&SB-approved Karachi contractor serving major engineering & industrial clients',
+      'Live tanker booking modal, transparent Karachi zone rate tables, and real-time order tracking',
+      'Complete customer authentication (Register/Login/My Orders) + Admin dispatch panel on Firebase',
+      'Direct 24/7 WhatsApp and call dispatch integration across desktop and mobile',
+    ],
+    githubUrl: 'https://github.com/ben-websites/paksheerazi',
+    liveUrl: 'https://paksheerazi.vercel.app',
   },
   {
     slug: 'bens-store',
     title: "Ben's Store",
     subtitle: 'Multipurpose E-Commerce & Store Management System',
-    badge: 'Full-Stack E-Commerce',
+    badge: 'Live · E-Commerce',
     status: 'Shipped',
     category: 'E-Commerce',
     year: '2025',
-    featured: true,
-    sortOrder: 2,
+    featured: false,
+    sortOrder: 5,
     coverUrl:
       'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797418456/sabih-portfolio/projects/project-bens-store.jpg',
     summary:
-      'Multipurpose e-commerce storefront and role-based Admin management dashboard handling product catalogs, customer orders, payment workflows, and store operations end to end.',
+      'Multipurpose fashion & retail e-commerce storefront and role-based Admin management dashboard handling product catalogs, customer authentication, orders, and payment workflows end to end.',
     problem:
-      'Small retail operators need both a fast, conversion-ready storefront for shoppers and an organized back-office dashboard to track inventory, orders, and payment status without juggling disconnected spreadsheets.',
+      'Small retail operators need both a fast storefront for shoppers and an organized back-office dashboard to track inventory, customer orders, and payment status without juggling spreadsheets.',
     solution:
-      'Built a full-stack commerce application pairing a responsive customer shopping experience (search, category filters, cart, order tracking) with a dedicated Admin panel for catalog CRUD, order fulfillment, and payment oversight.',
+      'Built a full-stack commerce application pairing an authenticated customer shopping flow (catalog browsing, search, cart, My Orders) with an Admin panel for product CRUD, order fulfillment, and payment management.',
     architecture:
       'React component-driven storefront and admin console communicating with Node.js/Express REST endpoints backed by MongoDB schemas for products, users, carts, orders, and payment records.',
     techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'REST APIs', 'Admin Dashboard'],
     roles: [
-      'Customer Storefront — Product discovery, category filtering, cart management & checkout',
+      'Customer Storefront — Authenticated shopping, product discovery, cart management & order history',
       'Admin Management Panel — Product CRUD, stock tracking, user management & order fulfillment',
-      'Order & Payment Engine — Structured order states from pending payment to delivered',
     ],
     highlights: [
       'Complete multipurpose product catalog with dynamic pricing and inventory states',
       'Role-based Admin panel organizing products, customer orders, and payment records',
-      'Clean responsive layout engineered for desktop and mobile checkout clarity',
-      'RESTful API integration with MongoDB persistence and validation',
+      'Live deployed storefront with login/register flows and order tracking',
     ],
-    githubUrl: 'https://github.com/ben-websites',
-    liveUrl: '',
+    githubUrl: 'https://github.com/ben-websites/Bens-Store',
+    liveUrl: 'https://react-olive-three.vercel.app',
   },
   {
     slug: 'eventsphere',
@@ -250,14 +361,14 @@ export const DEFAULT_WEB_PROJECTS = [
     status: 'Shipped',
     category: 'Full-Stack Platform',
     year: '2025',
-    featured: true,
-    sortOrder: 3,
+    featured: false,
+    sortOrder: 6,
     coverUrl:
       'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797418457/sabih-portfolio/projects/project-eventsphere.jpg',
     summary:
       'Comprehensive event and expo operations platform supporting organizer and attendee workflows — schedules, sessions, floor-plan booth coordination, notifications, messaging, and post-session feedback.',
     problem:
-      'Multi-track expos and conferences suffer from disconnected schedules, confusing venue floor layouts, delayed schedule announcements, and poor attendee-organizer communication.',
+      'Multi-track expos and conferences suffer from disconnected schedules, confusing venue floor layouts, delayed announcements, and poor attendee-organizer communication.',
     solution:
       'Developed a centralized EventSphere web platform where organizers publish sessions, manage expo floor plans, and push real-time announcements while attendees personalize schedules, message contacts, and submit structured feedback.',
     architecture:
@@ -270,8 +381,7 @@ export const DEFAULT_WEB_PROJECTS = [
     highlights: [
       'End-to-end multi-session timetable and speaker schedule management',
       'Interactive expo floor-planning module for booths and exhibitor zones',
-      'Built-in attendee/organizer messaging, real-time notifications, and feedback capture',
-      'Clean component architecture scalable to multi-day conferences and trade expos',
+      'Built-in attendee/organizer messaging, notifications, and feedback capture',
     ],
     githubUrl: 'https://github.com/ben-websites',
     liveUrl: '',
@@ -285,7 +395,7 @@ export const DEFAULT_WEB_PROJECTS = [
     category: 'Frontend & UI',
     year: '2025',
     featured: false,
-    sortOrder: 4,
+    sortOrder: 7,
     coverUrl:
       'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797418458/sabih-portfolio/projects/project-techgrid.jpg',
     summary:
@@ -295,16 +405,15 @@ export const DEFAULT_WEB_PROJECTS = [
     solution:
       'Crafted a minimalist, responsive product showcase template with disciplined typography, modular product cards, and clean data hooks pre-structured to connect directly to Cloud Firestore or any REST API.',
     architecture:
-      'Reusable React component library styled with modern CSS3 grid/flexbox systems, structured around JSON/Firestore product models so teams can plug in live inventory and auth without rewriting UI.',
+      'Reusable React component library styled with modern CSS3 grid/flexbox systems, structured around JSON/Firestore product models ready for full-stack expansion.',
     techStack: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Cloud Firestore'],
     roles: [
       'Hardware Showcase — Structured hero highlights and aligned multi-column gadget grids',
       'Reusable Starter Kit — Clean component boundaries ready to wire into Firestore or MongoDB',
     ],
     highlights: [
-      'Minimalist Apple/Vercel-inspired hardware showcase aesthetic',
+      'Minimalist hardware showcase aesthetic with responsive multi-column grids',
       'Modular product card and detail primitives built for immediate backend binding',
-      'Fully responsive layout across mobile, tablet, and widescreen displays',
       'Firestore-compatible catalog schema ready for full-stack expansion',
     ],
     githubUrl: 'https://github.com/ben-websites',
@@ -318,8 +427,8 @@ export const DEFAULT_WEB_PROJECTS = [
     status: 'Coming Soon',
     category: 'Upcoming Build',
     year: '2026',
-    featured: true,
-    sortOrder: 5,
+    featured: false,
+    sortOrder: 8,
     coverUrl:
       'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797418459/sabih-portfolio/projects/project-computer-lab.jpg',
     summary:
@@ -358,8 +467,8 @@ export const DEFAULT_WEB_PROJECTS = [
     status: 'Coming Soon',
     category: 'Upcoming Build',
     year: '2026',
-    featured: true,
-    sortOrder: 6,
+    featured: false,
+    sortOrder: 9,
     coverUrl:
       'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797418460/sabih-portfolio/projects/project-cricket-simulation.jpg',
     summary:
@@ -369,7 +478,7 @@ export const DEFAULT_WEB_PROJECTS = [
     solution:
       'Designing a data-driven React + Firebase simulator that generates ball-by-ball commentary, dynamically adjusts win probability based on pitch/bowler/batter ratings, plots worm & Manhattan graphs, and archives every match into searchable player records.',
     architecture:
-      'Pure TypeScript/JavaScript simulation engine running client-side with seeded probability tables, synced to Cloud Firestore for custom squads, tournament fixtures, career leaderboards, and shareable match scorecards.',
+      'Pure JavaScript simulation engine running client-side with seeded probability tables, synced to Cloud Firestore for custom squads, tournament fixtures, career leaderboards, and shareable match scorecards.',
     techStack: ['React', 'JavaScript', 'Firebase', 'Cloud Firestore', 'Simulation Engine', 'Data Viz'],
     roles: [
       'Match Simulator — Ball-by-ball engine supporting T20, ODI & custom-over formats',
@@ -578,7 +687,7 @@ export const DEFAULT_GRAPHICS_WORKS = [
       'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797417857/sabih-portfolio/graphics/billboard-mountain-dew.jpg',
     tagline: 'Yaar Hain Tou Paar Hain.',
     designBrief:
-      'High-energy beverage billboard fusing frozen alpine peaks, crystalline ice cubes, mint leaves, dynamic water splashes, glowing neon-lime Urdu/Roman tagline, and sharp product lighting.',
+      'High-energy beverage billboard fusing frozen alpine peaks, crystalline ice cubes, mint leaves, dynamic water splashes, glowing neon-lime tagline, and sharp product lighting.',
     techniques: ['Liquid & Ice Compositing', 'Neon Color Glow', 'Dynamic Splash Masking', 'OOH Mockup'],
     tools: ['Adobe Photoshop', 'Splash Brushes', 'Lighting Compositing'],
     palette: ['#76D61D', '#073B3A', '#8EE3F5', '#101417'],

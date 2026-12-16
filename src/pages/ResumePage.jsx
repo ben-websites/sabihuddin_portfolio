@@ -11,7 +11,6 @@ import { GitHubIcon, LinkedInIcon } from '../components/ui/BrandIcons';
 import {
   CERTIFICATIONS,
   EDUCATION,
-  PROFILE,
   SKILLS_MATRIX,
   STRENGTHS,
 } from '../data/portfolioData';
@@ -19,7 +18,7 @@ import { usePortfolio } from '../context/portfolioStore';
 import { Reveal } from '../components/ui/MotionPrimitives';
 
 export function ResumePage() {
-  const { webProjects } = usePortfolio();
+  const { profile, webProjects } = usePortfolio();
 
   return (
     <div className="py-12 md:py-20">
@@ -36,7 +35,7 @@ export function ResumePage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-black"
+              className="inline-flex items-center gap-2 rounded-full bg-cta-bg px-5 py-2 text-xs font-medium text-cta-fg transition-colors hover:bg-cta-hover"
             >
               <Printer className="size-3.5" />
               Print / Save PDF
@@ -51,59 +50,67 @@ export function ResumePage() {
             <div className="flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink md:text-4xl">
-                  {PROFILE.fullName}
+                  {profile.fullName}
                 </h1>
                 <p className="mt-1 font-mono text-xs uppercase tracking-wide text-accent">
-                  {PROFILE.headline}
+                  {profile.headline}
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
-                  <a
-                    href={`tel:${PROFILE.phoneRaw}`}
-                    className="inline-flex items-center gap-1.5 hover:text-ink"
-                  >
+                  <span className="inline-flex items-center gap-1.5">
                     <Phone className="size-3.5 text-accent" />
-                    {PROFILE.phoneDisplay}
-                  </a>
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-1.5 hover:text-ink"
-                  >
+                    {profile.phones.map((p, i) => (
+                      <span key={p.display}>
+                        {i > 0 && ' / '}
+                        <a href={p.href} className="hover:text-ink">
+                          {p.display}
+                        </a>
+                      </span>
+                    ))}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
                     <Mail className="size-3.5 text-accent" />
-                    {PROFILE.email}
-                  </a>
+                    {profile.emails.map((em, i) => (
+                      <span key={em}>
+                        {i > 0 && ' / '}
+                        <a href={`mailto:${em}`} className="hover:text-ink">
+                          {em}
+                        </a>
+                      </span>
+                    ))}
+                  </span>
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="size-3.5 text-accent" />
-                    {PROFILE.address}
+                    {profile.address}
                   </span>
                 </div>
 
                 <div className="mt-3 flex flex-wrap gap-4 text-xs">
                   <a
-                    href={PROFILE.github}
+                    href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
                   >
                     <GitHubIcon className="size-3.5" />
-                    github.com/ben-websites
+                    {profile.github.replace('https://', '')}
                   </a>
                   <a
-                    href={PROFILE.linkedin}
+                    href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
                   >
                     <LinkedInIcon className="size-3.5" />
-                    linkedin.com/in/sabih-uddin-86aa4837a
+                    {profile.linkedin.replace('https://www.', '').replace('https://', '')}
                   </a>
                 </div>
               </div>
 
               <div className="shrink-0">
                 <img
-                  src={PROFILE.portraitUrl}
-                  alt={PROFILE.fullName}
+                  src={profile.portraitUrl}
+                  alt={profile.fullName}
                   className="size-24 rounded-2xl border border-border object-cover object-top"
                 />
               </div>

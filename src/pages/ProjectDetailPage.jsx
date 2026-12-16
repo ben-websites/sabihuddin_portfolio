@@ -31,7 +31,7 @@ export function ProjectDetailPage() {
         </p>
         <Link
           to="/web-development"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-cta-bg px-5 py-2.5 text-sm font-medium text-cta-fg"
         >
           <ArrowLeft className="size-4" />
           Back to Web Development
@@ -86,10 +86,10 @@ export function ProjectDetailPage() {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-ink py-2.5 pl-6 pr-2.5 text-sm font-medium text-white transition-colors hover:bg-black"
+                className="group inline-flex items-center gap-2 rounded-full bg-cta-bg py-2.5 pl-6 pr-2.5 text-sm font-medium text-cta-fg transition-colors hover:bg-cta-hover"
               >
                 Visit live site
-                <span className="flex size-7 items-center justify-center rounded-full bg-white/10 transition-transform group-hover:-translate-y-px group-hover:translate-x-px">
+                <span className="flex size-7 items-center justify-center rounded-full bg-current/15 transition-transform group-hover:-translate-y-px group-hover:translate-x-px">
                   <ArrowUpRight className="size-3.5" />
                 </span>
               </a>
@@ -120,8 +120,8 @@ export function ProjectDetailPage() {
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas">
               <img
                 src={project.coverUrl}
-                alt={`${project.title} showcase mockup`}
-                className="size-full object-cover"
+                alt={`${project.title} live UI preview`}
+                className="size-full object-cover object-top"
               />
             </div>
           </div>

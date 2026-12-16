@@ -16,13 +16,11 @@ import { GitHubIcon, LinkedInIcon } from '../components/ui/BrandIcons';
 import {
   CERTIFICATIONS,
   EDUCATION,
-  PROFILE,
   SKILLS_MATRIX,
   STRENGTHS,
 } from '../data/portfolioData';
 import { usePortfolio } from '../context/portfolioStore';
 import {
-  HeroGridCanvas,
   LineShadowText,
   PointerHighlight,
   Reveal,
@@ -45,7 +43,7 @@ function StatusBadge({ status, badge }) {
 }
 
 export function HomePage() {
-  const { webProjects, graphicsWorks } = usePortfolio();
+  const { profile, webProjects, graphicsWorks } = usePortfolio();
 
   const [form, setForm] = useState({
     name: '',
@@ -58,8 +56,8 @@ export function HomePage() {
   const [formError, setFormError] = useState('');
 
   const flagshipProject = webProjects[0];
-  const secondaryFeatured = webProjects.slice(1, 3);
-  const moreBuilds = webProjects.slice(3);
+  const secondaryFeatured = webProjects.slice(1, 4);
+  const moreBuilds = webProjects.slice(4);
 
   const featuredMovies = graphicsWorks
     .filter((g) => g.category === 'Movie Posters')
@@ -94,32 +92,31 @@ export function HomePage() {
 
   return (
     <div>
-      {/* HERO SECTION — Exact aayush-vaghela.vercel.app proportions & aesthetic */}
+      {/* HERO SECTION — Floating over interactive 3D bending boxes */}
       <section
         id="top"
         className="relative flex min-h-[calc(100dvh-3.5rem)] items-center overflow-hidden"
       >
-        <HeroGridCanvas />
         <div className="mx-auto w-full max-w-5xl px-4 pt-12 pb-20 md:px-6 md:pt-16 md:pb-24">
           <div className="grid items-center gap-12 lg:grid-cols-[7fr_5fr]">
             <div>
               <Reveal>
                 <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 font-mono text-xs text-muted">
                   <span className="size-1.5 rounded-full bg-accent" />
-                  Karachi, Pakistan · Web Dev & Graphic Design
+                  {profile.badgeText || `${profile.location} · Web Dev & Graphic Design`}
                 </div>
               </Reveal>
 
               <Reveal delay={0.05}>
                 <h1 className="text-5xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink md:text-6xl">
-                  Hi, I&apos;m {PROFILE.firstName}{' '}
-                  <LineShadowText text={PROFILE.lastName} shadowColor="#2563EB" />
+                  Hi, I&apos;m {profile.firstName}{' '}
+                  <LineShadowText text={profile.lastName} shadowColor="#2563EB" />
                 </h1>
               </Reveal>
 
               <Reveal delay={0.1}>
                 <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-muted md:text-lg">
-                  {PROFILE.shortBio}
+                  {profile.shortBio}
                 </p>
               </Reveal>
 
@@ -127,10 +124,10 @@ export function HomePage() {
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <Link
                     to="/web-development"
-                    className="group flex items-center gap-2 rounded-full bg-ink py-2.5 pl-6 pr-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-black active:scale-[0.98]"
+                    className="group flex items-center gap-2 rounded-full bg-cta-bg py-2.5 pl-6 pr-2.5 text-sm font-medium text-cta-fg transition-colors duration-200 hover:bg-cta-hover active:scale-[0.98]"
                   >
                     Web Development
-                    <span className="flex size-7 items-center justify-center rounded-full bg-white/10 transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px">
+                    <span className="flex size-7 items-center justify-center rounded-full bg-current/15 transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px">
                       <ArrowUpRight className="size-3.5" />
                     </span>
                   </Link>
@@ -155,10 +152,10 @@ export function HomePage() {
 
             <Reveal delay={0.14} className="justify-self-center lg:justify-self-end">
               <div className="relative">
-                <div className="rounded-[20px] border border-border bg-black/[0.03] p-1.5">
+                <div className="rounded-[20px] border border-border bg-surface/80 p-1.5 backdrop-blur-sm">
                   <img
-                    src={PROFILE.portraitUrl}
-                    alt={`Portrait of ${PROFILE.fullName}`}
+                    src={profile.portraitUrl}
+                    alt={`Portrait of ${profile.fullName}`}
                     width={288}
                     height={320}
                     className="h-64 w-56 rounded-2xl border border-border object-cover object-top md:h-80 md:w-72"
@@ -181,35 +178,40 @@ export function HomePage() {
 
           <Reveal delay={0.06}>
             <p className="mt-6 max-w-[68ch] text-base leading-relaxed text-muted">
-              I work across both code and visual craft — from database schemas, REST APIs, and
-              Firebase backends to responsive React interfaces and Photoshop brand design. I&apos;ve
-              built{' '}
+              I work across both full-stack engineering and visual craft — shipping live production
+              platforms like{' '}
+              <Link
+                to="/project/sports-hub"
+                className="font-medium text-accent underline underline-offset-4"
+              >
+                Sports Hub
+              </Link>{' '}
+              (multi-club sports &amp; membership management),{' '}
+              <Link
+                to="/project/tawakkal-engineering"
+                className="font-medium text-accent underline underline-offset-4"
+              >
+                Tawakkal Engineering
+              </Link>{' '}
+              (bilingual EN/UR civil, petrol pump &amp; solar platform),{' '}
               <Link
                 to="/project/smartsociety"
                 className="font-medium text-accent underline underline-offset-4"
               >
                 SmartSociety
-              </Link>
-              , a four-role residential platform,{' '}
-              <Link
-                to="/project/bens-store"
-                className="font-medium text-accent underline underline-offset-4"
-              >
-                Ben&apos;s Store
-              </Link>
-              , a multipurpose e-commerce management system, and{' '}
-              <Link
-                to="/project/eventsphere"
-                className="font-medium text-accent underline underline-offset-4"
-              >
-                EventSphere
               </Link>{' '}
-              for event &amp; expo logistics. Beyond engineering, I deliver{' '}
+              (four-portal housing management), and{' '}
+              <Link
+                to="/project/pak-sheerazi"
+                className="font-medium text-accent underline underline-offset-4"
+              >
+                Pak Sheerazi
+              </Link>{' '}
+              (24/7 water tanker logistics). Beyond code, I design{' '}
               <PointerHighlight>
-                full-stack web systems &amp; visual brand campaigns
-              </PointerHighlight>
-              — including commercial product ads, outdoor highway billboards, brand logos, and
-              cinematic movie posters in Adobe Photoshop. Next in my engineering pipeline are{' '}
+                commercial posters, billboards &amp; movie key art
+              </PointerHighlight>{' '}
+              in Adobe Photoshop. Up next in my pipeline:{' '}
               <Link
                 to="/project/computer-lab-management"
                 className="font-medium text-accent underline underline-offset-4"
@@ -229,7 +231,7 @@ export function HomePage() {
 
           <Reveal delay={0.1}>
             <div className="mt-8 flex flex-wrap gap-3">
-              {PROFILE.stats.map((stat) => (
+              {profile.stats.map((stat) => (
                 <span
                   key={stat}
                   className="rounded-full border border-border bg-surface px-4 py-1.5 font-mono text-xs text-muted"
@@ -347,6 +349,12 @@ export function HomePage() {
                     <p className="mt-4 font-mono text-xs text-muted">
                       {flagshipProject.techStack?.join('  ·  ')}
                     </p>
+                    {flagshipProject.liveUrl && (
+                      <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs font-medium text-accent">
+                        {flagshipProject.liveUrl.replace('https://', '')}
+                        <ArrowUpRight className="size-3.5" />
+                      </span>
+                    )}
                   </div>
 
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas">
@@ -354,45 +362,60 @@ export function HomePage() {
                       src={flagshipProject.coverUrl}
                       alt={flagshipProject.title}
                       loading="lazy"
-                      className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
                 </Link>
               </Reveal>
             )}
 
-            {/* Asymmetric 2-col + 1-col row */}
+            {/* 3-card row for Tawakkal Engineering, SmartSociety & Pak Sheerazi */}
             {secondaryFeatured.map((proj, idx) => (
-              <Reveal
-                key={proj.slug}
-                delay={0.06 * (idx + 1)}
-                className={`group min-w-0 ${idx === 0 ? 'md:col-span-2' : 'md:col-span-1'}`}
-              >
-                <Link
-                  to={`/project/${proj.slug}`}
-                  className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-5 transition-[transform,box-shadow] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)] md:p-6"
-                >
+              <Reveal key={proj.slug} delay={0.06 * (idx + 1)} className="group min-w-0">
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-5 transition-[transform,box-shadow] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
                   <div>
-                    <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas">
+                    <Link
+                      to={`/project/${proj.slug}`}
+                      className="relative mb-4 block aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas"
+                    >
                       <img
                         src={proj.coverUrl}
                         alt={proj.title}
                         loading="lazy"
-                        className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                       />
-                    </div>
+                    </Link>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-semibold text-ink">{proj.title}</h3>
+                      <Link
+                        to={`/project/${proj.slug}`}
+                        className="text-lg font-semibold text-ink hover:text-accent"
+                      >
+                        {proj.title}
+                      </Link>
                       <StatusBadge status={proj.status} badge={proj.badge} />
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {proj.summary}
-                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{proj.summary}</p>
                   </div>
-                  <p className="mt-4 pt-2 font-mono text-xs text-muted">
-                    {proj.techStack?.slice(0, 4).join('  ·  ')}
-                  </p>
-                </Link>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
+                    <Link
+                      to={`/project/${proj.slug}`}
+                      className="font-mono text-xs text-muted hover:text-ink"
+                    >
+                      Case study →
+                    </Link>
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full bg-accent-wash px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-deep hover:underline"
+                      >
+                        Live site
+                        <ArrowUpRight className="size-3" />
+                      </a>
+                    )}
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -422,7 +445,7 @@ export function HomePage() {
                           className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                         {proj.status === 'Coming Soon' && (
-                          <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-border bg-white/95 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-deep backdrop-blur-sm">
+                          <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-border bg-surface/95 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-deep backdrop-blur-sm">
                             <Sparkles className="size-3" />
                             Coming Soon
                           </span>
@@ -663,11 +686,13 @@ export function HomePage() {
           </Reveal>
 
           <Reveal delay={0.06}>
-            <div className="mt-10">
-              {EDUCATION.map((edu) => (
+            <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-surface/85 backdrop-blur-xs">
+              {EDUCATION.map((edu, idx) => (
                 <div
                   key={edu.degree}
-                  className="grid items-baseline gap-2 border-b border-border py-5 transition-colors duration-200 hover:bg-surface md:grid-cols-[1.5fr_1.6fr_auto_auto] md:gap-4 md:px-3"
+                  className={`grid items-baseline gap-2 px-5 py-5 transition-colors duration-200 hover:bg-subtle/60 md:grid-cols-[1.5fr_1.6fr_auto_auto] md:gap-4 ${
+                    idx < EDUCATION.length - 1 ? 'border-b border-border' : ''
+                  }`}
                 >
                   <h3 className="text-base font-semibold text-ink">{edu.degree}</h3>
                   <p className="text-sm text-muted">{edu.institution}</p>
@@ -681,15 +706,17 @@ export function HomePage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="mt-12">
+            <div className="mt-10">
               <p className="mb-4 font-mono text-xs uppercase tracking-wide text-muted">
                 Courses &amp; Technical Certifications
               </p>
-              <div>
-                {CERTIFICATIONS.map((cert) => (
+              <div className="overflow-hidden rounded-2xl border border-border bg-surface/85 backdrop-blur-xs">
+                {CERTIFICATIONS.map((cert, idx) => (
                   <div
                     key={cert.title}
-                    className="grid items-baseline gap-1.5 border-b border-border py-4 transition-colors duration-200 hover:bg-surface md:grid-cols-[95px_1.5fr_1.2fr_auto] md:gap-4 md:px-3"
+                    className={`grid items-baseline gap-1.5 px-5 py-4 transition-colors duration-200 hover:bg-subtle/60 md:grid-cols-[95px_1.5fr_1.2fr_auto] md:gap-4 ${
+                      idx < CERTIFICATIONS.length - 1 ? 'border-b border-border' : ''
+                    }`}
                   >
                     <span className="font-mono text-xs uppercase text-muted">
                       {cert.year}
@@ -744,7 +771,7 @@ export function HomePage() {
               </Reveal>
               <Reveal delay={0.05}>
                 <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted">
-                  Based in {PROFILE.location}, collaborating everywhere. Whether you need a
+                  Based in {profile.location}, collaborating everywhere. Whether you need a
                   full-stack web platform, website management, Shopify store, or high-impact
                   posters, billboards, and movie key art — send a note.
                 </p>
@@ -752,42 +779,59 @@ export function HomePage() {
               <Reveal delay={0.1}>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-black active:scale-[0.98]"
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex items-center gap-2.5 rounded-full bg-cta-bg px-6 py-3 text-sm font-medium text-cta-fg transition-colors duration-200 hover:bg-cta-hover active:scale-[0.98]"
                   >
                     <Mail className="size-4" />
                     Say hello
                   </a>
-                  <a
-                    href={`tel:${PROFILE.phoneRaw}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-3 font-mono text-xs text-ink transition-colors hover:border-accent/40 hover:text-accent"
-                  >
-                    <Phone className="size-3.5" />
-                    {PROFILE.phoneDisplay}
-                  </a>
+                  {profile.phones.map((phone) => (
+                    <a
+                      key={phone.display}
+                      href={phone.href}
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-3 font-mono text-xs text-ink transition-colors hover:border-accent/40 hover:text-accent"
+                    >
+                      <Phone className="size-3.5 text-accent" />
+                      {phone.display}
+                    </a>
+                  ))}
                 </div>
               </Reveal>
               <Reveal delay={0.14}>
-                <div className="mt-6 flex items-center gap-4">
-                  <a
-                    href={PROFILE.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="text-muted transition-colors hover:text-accent"
-                  >
-                    <GitHubIcon className="size-5" />
-                  </a>
-                  <a
-                    href={PROFILE.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    className="text-muted transition-colors hover:text-accent"
-                  >
-                    <LinkedInIcon className="size-5" />
-                  </a>
-                  <span className="font-mono text-xs text-muted">{PROFILE.email}</span>
+                <div className="mt-6 space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    {profile.emails.map((em) => (
+                      <a
+                        key={em}
+                        href={`mailto:${em}`}
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent"
+                      >
+                        <Mail className="size-3.5 text-accent" />
+                        {em}
+                      </a>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-4 pt-1">
+                    <a
+                      href={profile.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub"
+                      className="text-muted transition-colors hover:text-accent"
+                    >
+                      <GitHubIcon className="size-5" />
+                    </a>
+                    <a
+                      href={profile.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn"
+                      className="text-muted transition-colors hover:text-accent"
+                    >
+                      <LinkedInIcon className="size-5" />
+                    </a>
+                    <span className="font-mono text-xs text-muted">{profile.location}</span>
+                  </div>
                 </div>
               </Reveal>
             </div>
@@ -893,7 +937,7 @@ export function HomePage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-black disabled:opacity-60"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-cta-bg px-5 py-2.5 text-sm font-medium text-cta-fg transition-colors hover:bg-cta-hover disabled:opacity-60"
                     >
                       {submitting ? (
                         <>

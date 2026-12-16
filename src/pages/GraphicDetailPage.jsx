@@ -17,7 +17,7 @@ export function GraphicDetailPage() {
         <h1 className="text-3xl font-semibold text-ink">Artwork not found</h1>
         <Link
           to="/graphics"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-cta-bg px-5 py-2.5 text-sm font-medium text-cta-fg"
         >
           <ArrowLeft className="size-4" />
           Back to Graphics Gallery

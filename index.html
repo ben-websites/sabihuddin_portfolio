@@ -1,28 +1,39 @@
 <!doctype html>
-<html lang="en" class="h-full scroll-smooth">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sabih Uddin Qureshi</title>
-  <meta name="description"
-    content="Portfolio of Sabih Uddin Qureshi — Full-Stack Web Developer, Website Manager, and Visual Graphic Designer in Karachi, Pakistan. Explore full-stack React & Firebase applications alongside commercial posters, billboards, and cinematic movie key art." />
-  <meta name="author" content="Sabih Uddin Qureshi" />
-  <meta property="og:title" content="Sabih Uddin Qureshi | Full-Stack Developer & Graphic Designer" />
-  <meta property="og:description"
-    content="Full-Stack Web Development & Visual Graphic Design portfolio powered by React, Firebase, and Cloudinary." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
-</head>
-
-<body class="min-h-full bg-[#FBFBFA] text-[#111111] antialiased">
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabih Uddin Qureshi | Full-Stack Developer & Graphic Designer</title>
+    <meta
+      name="description"
+      content="Portfolio of Sabih Uddin Qureshi — Full-Stack Web Developer, Website Manager, and Visual Graphic Designer in Karachi, Pakistan."
+    />
+    <meta name="author" content="Sabih Uddin Qureshi" />
+    <meta property="og:title" content="Sabih Uddin Qureshi | Full-Stack Developer & Graphic Designer" />
+    <meta
+      property="og:description"
+      content="Full-Stack Web Development & Visual Graphic Design portfolio powered by React, Firebase, and Cloudinary."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('sabih-portfolio-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-full bg-canvas text-ink antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

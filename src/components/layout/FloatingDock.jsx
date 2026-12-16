@@ -7,12 +7,12 @@ import {
   Palette,
   FileText,
   Mail,
-  SlidersHorizontal,
+  UserCog,
   MoreHorizontal,
   X,
 } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../ui/BrandIcons';
-import { PROFILE } from '../../data/portfolioData';
+import { usePortfolio } from '../../context/portfolioStore';
 
 function DockIcon({ mouseX, to, href, label, icon: Icon, active = false }) {
   const ref = useRef(null);
@@ -72,6 +72,7 @@ function DockIcon({ mouseX, to, href, label, icon: Icon, active = false }) {
 
 export function FloatingDock() {
   const { pathname } = useLocation();
+  const { profile } = usePortfolio();
   const mouseX = useMotionValue(Infinity);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -113,7 +114,7 @@ export function FloatingDock() {
         <motion.div
           onMouseMove={(e) => mouseX.set(e.pageX)}
           onMouseLeave={() => mouseX.set(Infinity)}
-          className="flex h-16 items-end gap-2 rounded-full border border-border bg-white/85 px-3 pb-2.5 shadow-[0_4px_24px_rgba(0,0,0,0.05)] backdrop-blur-md"
+          className="flex h-16 items-end gap-2 rounded-full border border-border bg-surface/85 px-3 pb-2.5 shadow-[0_4px_24px_rgba(0,0,0,0.08)] backdrop-blur-md"
         >
           <div className="flex items-end gap-2">
             {navItems.map((item) => (
@@ -126,22 +127,22 @@ export function FloatingDock() {
           <div className="flex items-end gap-2">
             <DockIcon
               mouseX={mouseX}
-              href={PROFILE.github}
+              href={profile.github}
               label="GitHub"
               icon={GitHubIcon}
             />
             <DockIcon
               mouseX={mouseX}
-              href={PROFILE.linkedin}
+              href={profile.linkedin}
               label="LinkedIn"
               icon={LinkedInIcon}
             />
             <DockIcon
               mouseX={mouseX}
-              to="/studio"
-              label="Firebase Studio"
-              icon={SlidersHorizontal}
-              active={pathname === '/studio'}
+              to="/admin"
+              label="Admin Panel"
+              icon={UserCog}
+              active={pathname === '/admin'}
             />
           </div>
         </motion.div>
@@ -156,7 +157,7 @@ export function FloatingDock() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
               transition={{ duration: 0.18 }}
-              className="mb-3 w-56 rounded-2xl border border-border bg-white/95 p-2 shadow-lg backdrop-blur-md"
+              className="mb-3 w-56 rounded-2xl border border-border bg-surface/95 p-2 shadow-lg backdrop-blur-md"
             >
               <div className="flex flex-col gap-1">
                 {navItems.map(({ to, label, icon: Icon, active }) => (
@@ -176,16 +177,16 @@ export function FloatingDock() {
                 ))}
                 <div className="my-1 h-px bg-border" />
                 <Link
-                  to="/studio"
+                  to="/admin"
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                    pathname === '/studio'
+                    pathname === '/admin'
                       ? 'bg-accent-wash text-accent'
                       : 'text-muted hover:bg-subtle hover:text-ink'
                   }`}
                 >
-                  <SlidersHorizontal className="size-4" />
-                  Firebase Studio
+                  <UserCog className="size-4" />
+                  Admin Panel
                 </Link>
               </div>
             </motion.div>
@@ -197,7 +198,7 @@ export function FloatingDock() {
           onClick={() => setMobileOpen((v) => !v)}
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation"
-          className="ml-auto flex size-12 items-center justify-center rounded-full border border-border bg-white/95 text-ink shadow-md backdrop-blur-md active:scale-[0.97]"
+          className="ml-auto flex size-12 items-center justify-center rounded-full border border-border bg-surface/95 text-ink shadow-md backdrop-blur-md active:scale-[0.97]"
         >
           {mobileOpen ? <X className="size-5" /> : <MoreHorizontal className="size-6" />}
         </button>
