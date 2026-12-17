@@ -213,7 +213,7 @@ export const DEFAULT_WEB_PROJECTS = [
       'Direct 24/7 WhatsApp and call dispatch integration across desktop and mobile',
     ],
     githubUrl: 'https://github.com/ben-websites/paksheerazi',
-    liveUrl: 'https://paksheerazi.vercel.app',
+    liveUrl: 'https://paksheerazi.com',
   },
  
   {
