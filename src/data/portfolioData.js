@@ -54,7 +54,7 @@ export const SKILLS_MATRIX = [
       'Express.js',
       'PHP',
       'Laravel',
-      'ASP.NET (In Progress)',
+      'Flutter (In Progress)',
       'REST APIs',
       'Authentication & RBAC',
       'CRUD Systems',
@@ -133,10 +133,10 @@ export const EDUCATION = [
 
 export const CERTIFICATIONS = [
   {
-    title: 'ASP.NET Programming',
+    title: 'Mobile App Development (Flutter / Dart)',
     provider: 'Aptech Shahrah-e-Faisal Center',
     year: 'In Progress',
-    tags: ['C#', 'ASP.NET'],
+    tags: ['Dart', 'Flutter'],
   },
   {
     title: 'Full-Stack Developer Course (React / Node.js)',
@@ -180,6 +180,42 @@ export const STRENGTHS = [
 ];
 
 export const DEFAULT_WEB_PROJECTS = [
+   {
+    slug: 'pak-sheerazi',
+    title: 'Pak Sheerazi',
+    subtitle: '24/7 Water Tanker & Bulk Supply Logistics Platform',
+    badge: 'Live · Client Site',
+    status: 'Shipped',
+    category: 'Client Production',
+    year: '2026',
+    featured: true,
+    sortOrder: 4,
+    coverUrl:
+      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457357/sabih-portfolio/projects/live-paksheerazi.png',
+    summary:
+      'Full-featured water tanker dispatch, rate-calculator, and fleet booking platform for Pak Sheerazi & Sons — managing 40+ company-owned tankers (1,000 to 10,000 gallons) across Karachi with live order tracking and admin dispatch.',
+    problem:
+      'Bulk water tanker customers and industrial contractors across Karachi lacked transparent area-wise pricing, instant online bowser booking, and real-time dispatch tracking for urgent 24/7 water deliveries.',
+    solution:
+      'Developed a responsive React + Firebase web application featuring one-click tanker booking modals, area-by-area rate tables, fleet capacity specs, live tanker order tracking, customer order history, and an admin dispatch console.',
+    architecture:
+      'React 19 + Vite + Tailwind CSS frontend powered by Firebase Authentication and Cloud Firestore for real-time booking orders, dispatch status tracking, customer accounts, and WhatsApp instant confirmation.',
+    techStack: ['React', 'Firebase', 'Firestore', 'Tailwind CSS', 'Live Tracking', 'Admin Dispatch'],
+    roles: [
+      'Customer Portal — Instant tanker booking modal, zone rate tables, live tanker tracking & order history',
+      'Fleet & Services Showcase — 40+ rigid tanker specs (1,000–10,000 gal), water quality testing & KW&SB credentials',
+      'Admin Dispatch Panel — Live incoming booking queue, tanker assignment & delivery status updates',
+    ],
+    highlights: [
+      'Built for a real KW&SB-approved Karachi contractor serving major engineering & industrial clients',
+      'Live tanker booking modal, transparent Karachi zone rate tables, and real-time order tracking',
+      'Complete customer authentication (Register/Login/My Orders) + Admin dispatch panel on Firebase',
+      'Direct 24/7 WhatsApp and call dispatch integration across desktop and mobile',
+    ],
+    githubUrl: 'https://github.com/ben-websites/paksheerazi',
+    liveUrl: 'https://paksheerazi.vercel.app',
+  },
+ 
   {
     slug: 'sports-hub',
     title: 'Sports Hub',
@@ -284,41 +320,6 @@ export const DEFAULT_WEB_PROJECTS = [
     ],
     githubUrl: 'https://github.com/ben-websites/smart-society-management',
     liveUrl: 'https://smartsociety309.vercel.app',
-  },
-  {
-    slug: 'pak-sheerazi',
-    title: 'Pak Sheerazi',
-    subtitle: '24/7 Water Tanker & Bulk Supply Logistics Platform',
-    badge: 'Live · Client Site',
-    status: 'Shipped',
-    category: 'Client Production',
-    year: '2026',
-    featured: true,
-    sortOrder: 4,
-    coverUrl:
-      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457357/sabih-portfolio/projects/live-paksheerazi.png',
-    summary:
-      'Full-featured water tanker dispatch, rate-calculator, and fleet booking platform for Pak Sheerazi & Sons — managing 40+ company-owned tankers (1,000 to 10,000 gallons) across Karachi with live order tracking and admin dispatch.',
-    problem:
-      'Bulk water tanker customers and industrial contractors across Karachi lacked transparent area-wise pricing, instant online bowser booking, and real-time dispatch tracking for urgent 24/7 water deliveries.',
-    solution:
-      'Developed a responsive React + Firebase web application featuring one-click tanker booking modals, area-by-area rate tables, fleet capacity specs, live tanker order tracking, customer order history, and an admin dispatch console.',
-    architecture:
-      'React 19 + Vite + Tailwind CSS frontend powered by Firebase Authentication and Cloud Firestore for real-time booking orders, dispatch status tracking, customer accounts, and WhatsApp instant confirmation.',
-    techStack: ['React', 'Firebase', 'Firestore', 'Tailwind CSS', 'Live Tracking', 'Admin Dispatch'],
-    roles: [
-      'Customer Portal — Instant tanker booking modal, zone rate tables, live tanker tracking & order history',
-      'Fleet & Services Showcase — 40+ rigid tanker specs (1,000–10,000 gal), water quality testing & KW&SB credentials',
-      'Admin Dispatch Panel — Live incoming booking queue, tanker assignment & delivery status updates',
-    ],
-    highlights: [
-      'Built for a real KW&SB-approved Karachi contractor serving major engineering & industrial clients',
-      'Live tanker booking modal, transparent Karachi zone rate tables, and real-time order tracking',
-      'Complete customer authentication (Register/Login/My Orders) + Admin dispatch panel on Firebase',
-      'Direct 24/7 WhatsApp and call dispatch integration across desktop and mobile',
-    ],
-    githubUrl: 'https://github.com/ben-websites/paksheerazi',
-    liveUrl: 'https://paksheerazi.vercel.app',
   },
   {
     slug: 'bens-store',
