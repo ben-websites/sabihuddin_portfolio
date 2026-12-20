@@ -19,56 +19,102 @@ export const PROFILE = {
   ],
   github: 'https://github.com/ben-websites',
   linkedin: 'https://www.linkedin.com/in/sabih-uddin-86aa4837a',
+  cvPdfUrl: '/Sabih_Uddin_Qureshi_CV.pdf',
   portraitUrl:
     'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797417846/sabih-portfolio/profile/sabih-portrait.jpg',
   shortBio:
-    'Full-stack web developer, website manager, and visual graphic designer in Karachi, Pakistan. I build production React, Node.js, PostgreSQL, PHP/Laravel, and Firebase platforms — including Sports Hub, Tawakkal Engineering, SmartSociety, and Pak Sheerazi — alongside commercial posters, billboards, and movie key art.',
+    'Full-stack web developer, website manager, and visual graphic designer in Karachi, Pakistan. I architect production React, Firebase, Node.js, PostgreSQL, and PHP/Laravel web systems for real clients — alongside commercial posters, logos, highway billboards, and movie key art in Adobe Photoshop.',
   aboutExtended:
-    'Comfortable taking products end-to-end from visual direction and responsive React interfaces to REST APIs, database schemas, authentication, e-commerce workflows, testing, and deployment. On the visual side, I craft high-impact Photoshop composites, social ad creatives, OOH highway billboards, brand identities, and theatrical thriller posters.',
+    'Currently pursuing a BS in Computer Science at Dawood University of Engineering & Technology alongside a Diploma in Software Engineering at Aptech Shahrah-e-Faisal. I handle projects end-to-end — from visual branding, responsive UI engineering, and database schema design to role-based authentication, Shopify/e-commerce workflows, accounts-aware business logic, testing, and cloud deployment.',
   stats: [
-    '9 web builds (5 live)',
+    '2 live client websites',
+    '9 web systems & builds',
     '20+ graphic design works',
     'Full-stack + Photoshop',
-    'React · Firebase · SQL · MongoDB',
   ],
 };
 
+export const EXPERTISE_PILLARS = [
+  {
+    code: '01',
+    title: 'Full-Stack Web Engineering',
+    summary:
+      'Production React SPAs, multi-role admin/user portals, REST APIs, authentication, and database-backed CRUD systems engineered for real daily operations.',
+    tags: ['React.js', 'Node.js', 'PHP / Laravel', 'REST APIs'],
+  },
+  {
+    code: '02',
+    title: 'Serverless Firebase & Databases',
+    summary:
+      'Zero-Express React + Firebase Auth + Cloud Firestore + Cloudinary pipelines alongside relational PostgreSQL/MySQL and MongoDB data modeling.',
+    tags: ['Firebase', 'PostgreSQL', 'MongoDB', 'MySQL / SQL'],
+  },
+  {
+    code: '03',
+    title: 'Website Management & E-Commerce',
+    summary:
+      'End-to-end site management, Shopify store setup, catalog & order workflows, SEO structure, performance tuning, and business accounts understanding.',
+    tags: ['Shopify', 'Store Ops', 'SEO & Speed', 'Accounts'],
+  },
+  {
+    code: '04',
+    title: 'Graphic Design & Photoshop',
+    summary:
+      'Commercial product campaigns, logo & monogram emblems, out-of-home highway billboard mockups, photo manipulation, and theatrical movie posters.',
+    tags: ['Adobe Photoshop', 'Posters', 'Billboards', 'Movie Key Art'],
+  },
+];
+
+export const PROGRAMMING_LANGUAGES = [
+  { name: 'JavaScript (ES6+)', level: 'Primary', focus: 'React, Node.js, Async APIs, SPA Logic' },
+  { name: 'HTML5 & CSS3', level: 'Primary', focus: 'Semantic Markup, Responsive Grids, Tailwind' },
+  { name: 'SQL (MySQL / PostgreSQL)', level: 'Proficient', focus: 'Relational Schemas, Joins, Queries' },
+  { name: 'PHP', level: 'Proficient', focus: 'Laravel MVC, Server-Side Web Apps' },
+  { name: 'C# / ASP.NET', level: 'In Progress', focus: 'Enterprise Web & Backend Architecture' },
+];
+
+export const SPOKEN_LANGUAGES = [
+  { name: 'Urdu', level: 'Native / Bilingual' },
+  { name: 'English', level: 'Professional Working Proficiency' },
+];
+
 export const SKILLS_MATRIX = [
+  {
+    category: 'LANGUAGES',
+    items: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'SQL', 'PHP', 'C# / ASP.NET (In Progress)'],
+  },
   {
     category: 'FRONTEND',
     items: [
       'React.js',
-      'JavaScript (ES6+)',
-      'HTML5',
-      'CSS3',
       'Tailwind CSS',
       'Bootstrap',
+      'Framer Motion',
       'Responsive UI',
       'Component Architecture',
+      'i18next (EN / UR RTL)',
     ],
   },
   {
-    category: 'BACKEND',
+    category: 'BACKEND & APIs',
     items: [
       'Node.js',
       'Express.js',
-      'PHP',
       'Laravel',
-      'Flutter (In Progress)',
       'REST APIs',
-      'Authentication & RBAC',
-      'CRUD Systems',
+      'Firebase Auth & RBAC',
+      'CRUD & Admin Systems',
     ],
   },
   {
     category: 'DATABASES & CLOUD',
     items: [
-      'Firebase / Cloud Firestore',
+      'Cloud Firestore',
       'PostgreSQL',
       'MongoDB',
       'MySQL',
-      'SQL',
       'Cloudinary CDN',
+      'Vercel Hosting',
       'Database Design',
     ],
   },
@@ -89,7 +135,7 @@ export const SKILLS_MATRIX = [
     items: [
       'Shopify',
       'Online Store Management',
-      'Product & Catalog Workflows',
+      'Catalog & Order Workflows',
       'Git & GitHub',
       'VS Code',
       'API Testing & Debugging',
@@ -133,10 +179,10 @@ export const EDUCATION = [
 
 export const CERTIFICATIONS = [
   {
-    title: 'Mobile App Development (Flutter / Dart)',
+    title: 'ASP.NET Programming',
     provider: 'Aptech Shahrah-e-Faisal Center',
     year: 'In Progress',
-    tags: ['Dart', 'Flutter'],
+    tags: ['C#', 'ASP.NET'],
   },
   {
     title: 'Full-Stack Developer Course (React / Node.js)',
@@ -180,20 +226,59 @@ export const STRENGTHS = [
 ];
 
 export const DEFAULT_WEB_PROJECTS = [
-   {
-    slug: 'pak-sheerazi',
-    title: 'Pak Sheerazi',
-    subtitle: '24/7 Water Tanker & Bulk Supply Logistics Platform',
-    badge: 'Live · Client Site',
+  // === CLIENT-SERVED PRODUCTION PROJECTS (FIRST) ===
+  {
+    slug: 'tawakkal-engineering',
+    title: 'Tawakkal Engineering',
+    subtitle: 'Bilingual Construction, Petrol Pump, Electrical & Solar Platform',
+    badge: 'Client Served · Live',
     status: 'Shipped',
+    isClientProject: true,
+    clientName: 'Tawakkal Engineering Company, Karachi',
     category: 'Client Production',
     year: '2026',
     featured: true,
-    sortOrder: 4,
+    sortOrder: 1,
+    coverUrl:
+      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457355/sabih-portfolio/projects/live-tawakkal-engineering.png',
+    summary:
+      'Production corporate platform and zero-Express admin CMS delivered for a Karachi engineering contractor covering turnkey OMC petrol pump construction & calibration, civil residences, electrical power rooms, and Inverex lithium solar systems.',
+    problem:
+      'Engineering and contracting firms need a credible, fast-loading bilingual web presence showcasing real site photography and BOQ discipline, paired with an easy dashboard to upload project photos and manage quote requests without paying for backend servers.',
+    solution:
+      'Engineered an editorial bilingual (English + Urdu RTL) React website backed directly by Firebase Authentication, Cloud Firestore, and Cloudinary CDN — hosting 60+ authentic site photos and a private admin panel for projects, gallery uploads, and site-visit quotes.',
+    architecture:
+      'Zero-Express React 19 + Vite + Tailwind CSS v4 + Motion + i18next (EN/UR) frontend synced directly with Cloud Firestore collections and direct browser-to-Cloudinary unsigned media uploads.',
+    techStack: ['React', 'Tailwind CSS', 'Firebase', 'Firestore', 'Cloudinary', 'i18next EN/UR'],
+    roles: [
+      'Public Bilingual Site — Interactive divisions showcase, 60+ real site photo gallery, FAQs & quote booking',
+      'Private Admin Dashboard — Firebase Auth login, direct Cloudinary photo/project publishing & quote management',
+    ],
+    highlights: [
+      'Real client delivery with full English & Urdu (RTL) bilingual interface and editorial typography',
+      '60+ real construction, petrol pump, electrical & solar site photos optimized via Cloudinary CDN',
+      'Zero-Express architecture powered purely by Firebase Auth + Cloud Firestore + Cloudinary',
+      'Instant site-visit quote workflow and WhatsApp direct dispatch integration',
+    ],
+    githubUrl: 'https://github.com/ben-websites/tawakkal-engineering-frontend',
+    liveUrl: 'https://tawakkalengineering.vercel.app',
+  },
+  {
+    slug: 'pak-sheerazi',
+    title: 'Pak Sheerazi',
+    subtitle: '24/7 Water Tanker & Bulk Supply Logistics Platform',
+    badge: 'Client Served · Live',
+    status: 'Shipped',
+    isClientProject: true,
+    clientName: 'Pak Sheerazi & Sons, Karachi',
+    category: 'Client Production',
+    year: '2026',
+    featured: true,
+    sortOrder: 2,
     coverUrl:
       'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457357/sabih-portfolio/projects/live-paksheerazi.png',
     summary:
-      'Full-featured water tanker dispatch, rate-calculator, and fleet booking platform for Pak Sheerazi & Sons — managing 40+ company-owned tankers (1,000 to 10,000 gallons) across Karachi with live order tracking and admin dispatch.',
+      'Full-featured water tanker dispatch, rate-calculator, and fleet booking platform built for Pak Sheerazi & Sons — managing 40+ company-owned tankers (1,000 to 10,000 gallons) across Karachi with live order tracking and admin dispatch.',
     problem:
       'Bulk water tanker customers and industrial contractors across Karachi lacked transparent area-wise pricing, instant online bowser booking, and real-time dispatch tracking for urgent 24/7 water deliveries.',
     solution:
@@ -207,25 +292,27 @@ export const DEFAULT_WEB_PROJECTS = [
       'Admin Dispatch Panel — Live incoming booking queue, tanker assignment & delivery status updates',
     ],
     highlights: [
-      'Built for a real KW&SB-approved Karachi contractor serving major engineering & industrial clients',
+      'Built for a real KW&SB-approved Karachi contractor serving Descon, Mari Petroleum & major industrial sites',
       'Live tanker booking modal, transparent Karachi zone rate tables, and real-time order tracking',
       'Complete customer authentication (Register/Login/My Orders) + Admin dispatch panel on Firebase',
       'Direct 24/7 WhatsApp and call dispatch integration across desktop and mobile',
     ],
     githubUrl: 'https://github.com/ben-websites/paksheerazi',
-    liveUrl: 'https://paksheerazi.com',
+    liveUrl: 'https://paksheerazi.vercel.app',
   },
- 
+
+  // === FULL-STACK PLATFORMS & FEATURED BUILDS ===
   {
     slug: 'sports-hub',
     title: 'Sports Hub',
     subtitle: 'Multi-Club Sports Management Platform',
     badge: 'Live · Multi-Club',
     status: 'Shipped',
+    isClientProject: false,
     category: 'Full-Stack Platform',
     year: '2026',
     featured: true,
-    sortOrder: 1,
+    sortOrder: 3,
     coverUrl:
       'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457354/sabih-portfolio/projects/live-sportshub.png',
     summary:
@@ -252,49 +339,16 @@ export const DEFAULT_WEB_PROJECTS = [
     liveUrl: 'https://sportshub-five.vercel.app',
   },
   {
-    slug: 'tawakkal-engineering',
-    title: 'Tawakkal Engineering',
-    subtitle: 'Bilingual Construction, Petrol Pump, Electrical & Solar Platform',
-    badge: 'Live · Client Site',
-    status: 'Shipped',
-    category: 'Client Production',
-    year: '2026',
-    featured: true,
-    sortOrder: 2,
-    coverUrl:
-      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457355/sabih-portfolio/projects/live-tawakkal-engineering.png',
-    summary:
-      'Production corporate platform and zero-Express admin CMS for a Karachi engineering firm covering turnkey OMC petrol pump construction & calibration, civil residences, electrical power rooms, and Inverex lithium solar systems.',
-    problem:
-      'Engineering and contracting firms need a credible, fast-loading bilingual web presence showcasing real site photography and BOQ discipline, paired with an easy dashboard to upload project photos and manage quote requests without paying for backend servers.',
-    solution:
-      'Engineered an editorial bilingual (English + Urdu RTL) React website backed directly by Firebase Authentication, Cloud Firestore, and Cloudinary CDN — hosting 60+ authentic site photos and a private admin panel for projects, gallery uploads, and site-visit quotes.',
-    architecture:
-      'Zero-Express React 19 + Vite + Tailwind CSS v4 + Motion + i18next (EN/UR) frontend synced directly with Cloud Firestore collections and direct browser-to-Cloudinary unsigned media uploads.',
-    techStack: ['React', 'Tailwind CSS', 'Firebase', 'Firestore', 'Cloudinary', 'i18next EN/UR'],
-    roles: [
-      'Public Bilingual Site — Interactive divisions showcase, 60+ real site photo gallery, FAQs & quote booking',
-      'Private Admin Dashboard — Firebase Auth login, direct Cloudinary photo/project publishing & quote management',
-    ],
-    highlights: [
-      'Full English & Urdu (RTL) bilingual interface with smooth scroll and editorial typography',
-      '60+ real construction, petrol pump, electrical & solar site photos optimized via Cloudinary CDN',
-      'Zero-Express architecture powered purely by Firebase Auth + Cloud Firestore + Cloudinary',
-      'Instant site-visit quote workflow and WhatsApp direct dispatch integration',
-    ],
-    githubUrl: 'https://github.com/ben-websites/tawakkal-engineering-frontend',
-    liveUrl: 'https://tawakkalengineering.vercel.app',
-  },
-  {
     slug: 'smartsociety',
     title: 'SmartSociety',
     subtitle: 'Housing Society Management System',
     badge: 'Live · 4 Portals',
     status: 'Shipped',
+    isClientProject: false,
     category: 'Full-Stack Platform',
     year: '2025',
     featured: true,
-    sortOrder: 3,
+    sortOrder: 4,
     coverUrl:
       'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797457357/sabih-portfolio/projects/live-smartsociety.png',
     summary:
@@ -327,6 +381,7 @@ export const DEFAULT_WEB_PROJECTS = [
     subtitle: 'Multipurpose E-Commerce & Store Management System',
     badge: 'Live · E-Commerce',
     status: 'Shipped',
+    isClientProject: false,
     category: 'E-Commerce',
     year: '2025',
     featured: false,
@@ -360,6 +415,7 @@ export const DEFAULT_WEB_PROJECTS = [
     subtitle: 'Event & Expo Management System',
     badge: 'Attendee & Organizer',
     status: 'Shipped',
+    isClientProject: false,
     category: 'Full-Stack Platform',
     year: '2025',
     featured: false,
@@ -393,6 +449,7 @@ export const DEFAULT_WEB_PROJECTS = [
     subtitle: 'Technology Hardware Store UI Template',
     badge: 'Storefront UI',
     status: 'UI Template',
+    isClientProject: false,
     category: 'Frontend & UI',
     year: '2025',
     featured: false,
@@ -426,6 +483,7 @@ export const DEFAULT_WEB_PROJECTS = [
     subtitle: 'Workstation Tracking, Scheduling & Hardware Inventory',
     badge: 'Coming Soon · Blueprint',
     status: 'Coming Soon',
+    isClientProject: false,
     category: 'Upcoming Build',
     year: '2026',
     featured: false,
@@ -466,6 +524,7 @@ export const DEFAULT_WEB_PROJECTS = [
     subtitle: 'Ball-by-Ball Match Engine & Historical Statistics Suite',
     badge: 'Coming Soon · Blueprint',
     status: 'Coming Soon',
+    isClientProject: false,
     category: 'Upcoming Build',
     year: '2026',
     featured: false,

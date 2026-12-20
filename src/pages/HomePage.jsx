@@ -3,22 +3,29 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   CheckCircle2,
   Code2,
+  Download,
+  Globe,
   Loader2,
   Mail,
   Palette,
   Phone,
   Send,
   Sparkles,
+  Terminal,
 } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon } from '../components/ui/BrandIcons';
 import {
   CERTIFICATIONS,
   EDUCATION,
+  EXPERTISE_PILLARS,
+  PROGRAMMING_LANGUAGES,
   SKILLS_MATRIX,
+  SPOKEN_LANGUAGES,
   STRENGTHS,
 } from '../data/portfolioData';
+import { GitHubIcon, LinkedInIcon } from '../components/ui/BrandIcons';
 import { usePortfolio } from '../context/portfolioStore';
 import {
   LineShadowText,
@@ -27,7 +34,15 @@ import {
 } from '../components/ui/MotionPrimitives';
 import { submitInquiry } from '../services/firestoreService';
 
-function StatusBadge({ status, badge }) {
+function StatusBadge({ status, badge, client }) {
+  if (client) {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-accent-wash px-2.5 py-0.5 font-mono text-xs font-medium text-accent-deep">
+        <BadgeCheck className="size-3" />
+        {badge || 'Client Served · Live'}
+      </span>
+    );
+  }
   if (status === 'Coming Soon') {
     return (
       <span className="rounded-full border border-accent/25 bg-accent-wash px-2.5 py-0.5 font-mono text-xs text-accent-deep">
@@ -55,9 +70,17 @@ export function HomePage() {
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
 
-  const flagshipProject = webProjects[0];
-  const secondaryFeatured = webProjects.slice(1, 4);
-  const moreBuilds = webProjects.slice(4);
+  // Separate real client-served projects first, then platform builds & upcoming
+  const clientProjects = webProjects.filter(
+    (p) =>
+      p.isClientProject ||
+      p.slug === 'tawakkal-engineering' ||
+      p.slug === 'pak-sheerazi'
+  );
+  const clientSlugs = new Set(clientProjects.map((p) => p.slug));
+  const otherProjects = webProjects.filter((p) => !clientSlugs.has(p.slug));
+  const highlightedBuilds = otherProjects.slice(0, 2); // Sports Hub & SmartSociety
+  const moreBuilds = otherProjects.slice(2); // Ben's Store, EventSphere, TechGrid, Upcoming
 
   const featuredMovies = graphicsWorks
     .filter((g) => g.category === 'Movie Posters')
@@ -92,7 +115,7 @@ export function HomePage() {
 
   return (
     <div>
-      {/* HERO SECTION — Floating over interactive 3D bending boxes */}
+      {/* 1. HERO SECTION */}
       <section
         id="top"
         className="relative flex min-h-[calc(100dvh-3.5rem)] items-center overflow-hidden"
@@ -122,14 +145,23 @@ export function HomePage() {
 
               <Reveal delay={0.16}>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <Link
-                    to="/web-development"
+                  <a
+                    href={profile.cvPdfUrl || '/Sabih_Uddin_Qureshi_CV.pdf'}
+                    download="Sabih_Uddin_Qureshi_CV.pdf"
                     className="group flex items-center gap-2 rounded-full bg-cta-bg py-2.5 pl-6 pr-2.5 text-sm font-medium text-cta-fg transition-colors duration-200 hover:bg-cta-hover active:scale-[0.98]"
                   >
-                    Web Development
-                    <span className="flex size-7 items-center justify-center rounded-full bg-current/15 transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px">
-                      <ArrowUpRight className="size-3.5" />
+                    Download CV (PDF)
+                    <span className="flex size-7 items-center justify-center rounded-full bg-current/15 transition-transform duration-200 group-hover:translate-y-0.5">
+                      <Download className="size-3.5" />
                     </span>
+                  </a>
+
+                  <Link
+                    to="/web-development"
+                    className="group flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent active:scale-[0.98]"
+                  >
+                    <Code2 className="size-4 text-accent" />
+                    Web Projects
                   </Link>
 
                   <Link
@@ -137,14 +169,7 @@ export function HomePage() {
                     className="group flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent active:scale-[0.98]"
                   >
                     <Palette className="size-4 text-accent" />
-                    Graphics &amp; Posters
-                  </Link>
-
-                  <Link
-                    to="/resume"
-                    className="rounded-full border border-border bg-surface px-5 py-3 text-sm font-medium text-muted transition-colors duration-200 hover:border-accent/40 hover:text-ink active:scale-[0.98]"
-                  >
-                    Resume / CV
+                    Graphics
                   </Link>
                 </div>
               </Reveal>
@@ -167,70 +192,69 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ABOUT SECTION */}
-      <section id="about" className="py-20 md:py-28">
+      {/* 2. ABOUT ME & CORE EXPERTISE */}
+      <section id="about" className="py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-4 md:px-6">
           <Reveal>
-            <h2 className="text-3xl font-semibold tracking-[-0.02em] text-ink md:text-4xl">
-              About
+            <p className="font-mono text-xs uppercase tracking-wide text-accent">
+              Profile &amp; Background
+            </p>
+            <h2 className="mt-1 text-3xl font-semibold tracking-[-0.02em] text-ink md:text-4xl">
+              About me
             </h2>
           </Reveal>
 
-          <Reveal delay={0.06}>
-            <p className="mt-6 max-w-[68ch] text-base leading-relaxed text-muted">
-              I work across both full-stack engineering and visual craft — shipping live production
-              platforms like{' '}
-              <Link
-                to="/project/sports-hub"
-                className="font-medium text-accent underline underline-offset-4"
-              >
-                Sports Hub
-              </Link>{' '}
-              (multi-club sports &amp; membership management),{' '}
-              <Link
-                to="/project/tawakkal-engineering"
-                className="font-medium text-accent underline underline-offset-4"
-              >
-                Tawakkal Engineering
-              </Link>{' '}
-              (bilingual EN/UR civil, petrol pump &amp; solar platform),{' '}
-              <Link
-                to="/project/smartsociety"
-                className="font-medium text-accent underline underline-offset-4"
-              >
-                SmartSociety
-              </Link>{' '}
-              (four-portal housing management), and{' '}
-              <Link
-                to="/project/pak-sheerazi"
-                className="font-medium text-accent underline underline-offset-4"
-              >
-                Pak Sheerazi
-              </Link>{' '}
-              (24/7 water tanker logistics). Beyond code, I design{' '}
-              <PointerHighlight>
-                commercial posters, billboards &amp; movie key art
-              </PointerHighlight>{' '}
-              in Adobe Photoshop. Up next in my pipeline:{' '}
-              <Link
-                to="/project/computer-lab-management"
-                className="font-medium text-accent underline underline-offset-4"
-              >
-                Computer Lab Management
-              </Link>{' '}
-              and{' '}
-              <Link
-                to="/project/cricket-matches-record-simulation"
-                className="font-medium text-accent underline underline-offset-4"
-              >
-                Cricket Matches Record Simulation
-              </Link>
-              .
-            </p>
+          <Reveal delay={0.05}>
+            <div className="mt-6 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+              <div className="space-y-4 text-base leading-relaxed text-muted">
+                <p>
+                  I&apos;m <strong className="font-semibold text-ink">{profile.fullName}</strong>, a
+                  Karachi-based Full-Stack Web Developer, Website Manager, and Adobe Photoshop
+                  Designer currently pursuing my{' '}
+                  <span className="font-medium text-ink">BS in Computer Science</span> at Dawood
+                  University of Engineering &amp; Technology alongside a{' '}
+                  <span className="font-medium text-ink">Diploma in Software Engineering</span> at
+                  Aptech Shahrah-e-Faisal.
+                </p>
+                <p>
+                  I deliver{' '}
+                  <PointerHighlight>
+                    production client websites &amp; visual brand systems
+                  </PointerHighlight>{' '}
+                  from start to finish — handling responsive React UI, database design (Firebase
+                  Firestore, PostgreSQL, MongoDB, MySQL), REST APIs, Shopify e-commerce operations,
+                  accounts-aware admin workflows, and commercial graphic design.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border bg-surface/90 p-5 backdrop-blur-xs">
+                <p className="font-mono text-xs uppercase tracking-wide text-muted">
+                  Quick Snapshot
+                </p>
+                <dl className="mt-4 space-y-3 text-sm">
+                  <div className="flex items-baseline justify-between gap-3 border-b border-border/70 pb-2.5">
+                    <dt className="font-mono text-xs text-muted">Location</dt>
+                    <dd className="font-medium text-ink">{profile.location}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-border/70 pb-2.5">
+                    <dt className="font-mono text-xs text-muted">Disciplines</dt>
+                    <dd className="font-medium text-ink">Full-Stack Dev · Graphics</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-border/70 pb-2.5">
+                    <dt className="font-mono text-xs text-muted">Client Delivery</dt>
+                    <dd className="font-medium text-accent">Tawakkal · Pak Sheerazi</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="font-mono text-xs text-muted">Education</dt>
+                    <dd className="font-medium text-ink">BSCS (DUET) · Aptech</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-8 flex flex-wrap gap-3">
+          <Reveal delay={0.09}>
+            <div className="mt-7 flex flex-wrap gap-2.5">
               {profile.stats.map((stat) => (
                 <span
                   key={stat}
@@ -242,65 +266,142 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          {/* TWO DISCIPLINE PILLAR CARDS */}
-          <Reveal delay={0.14}>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              <Link
-                to="/web-development"
-                className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-accent">
-                      <Code2 className="size-4" />
-                      Section 01 · Engineering
+          {/* 4-Card Core Expertise Pillars */}
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {EXPERTISE_PILLARS.map((item, idx) => (
+              <Reveal key={item.code} delay={0.04 * idx}>
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface/92 p-6 backdrop-blur-xs transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+                  <div>
+                    <span className="font-mono text-xs font-medium text-accent">
+                      EXPERTISE {item.code}
                     </span>
-                    <ArrowUpRight className="size-4 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                    <h3 className="mt-2 text-lg font-semibold text-ink">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{item.summary}</p>
                   </div>
-                  <h3 className="mt-3 text-xl font-semibold text-ink">
-                    Web Development &amp; Systems
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    Full-stack React, Node.js, PHP/Laravel, MongoDB, SQL, and Firebase applications
-                    with role-based dashboards, e-commerce workflows, and detailed case studies.
-                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-border bg-canvas px-2.5 py-0.5 font-mono text-[11px] text-ink"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <p className="mt-5 font-mono text-xs text-muted">
-                  {webProjects.length} projects · Including 2 upcoming builds →
-                </p>
-              </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <Link
-                to="/graphics"
-                className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-accent">
-                      <Palette className="size-4" />
-                      Section 02 · Visual Craft
-                    </span>
-                    <ArrowUpRight className="size-4 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+      {/* 3. PROGRAMMING LANGUAGES, SKILLS, SPOKEN LANGUAGES & STRENGTHS (BEFORE PROJECTS) */}
+      <section id="skills" className="py-16 md:py-24">
+        <div className="mx-auto max-w-5xl px-4 md:px-6">
+          <Reveal>
+            <p className="font-mono text-xs uppercase tracking-wide text-accent">
+              Technical &amp; Creative Stack
+            </p>
+            <h2 className="mt-1 text-3xl font-semibold tracking-[-0.02em] text-ink md:text-4xl">
+              Languages, skills &amp; tools
+            </h2>
+          </Reveal>
+
+          {/* Programming & Markup Languages Grid */}
+          <Reveal delay={0.05}>
+            <div className="mt-8">
+              <div className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-muted">
+                <Terminal className="size-3.5 text-accent" />
+                Programming &amp; Query Languages
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                {PROGRAMMING_LANGUAGES.map((lang) => (
+                  <div
+                    key={lang.name}
+                    className="rounded-2xl border border-border bg-surface/92 p-4 backdrop-blur-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-accent-wash px-2 py-0.5 font-mono text-[10px] font-medium text-accent-deep">
+                        {lang.level}
+                      </span>
+                    </div>
+                    <h3 className="mt-2.5 text-sm font-semibold text-ink">{lang.name}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{lang.focus}</p>
                   </div>
-                  <h3 className="mt-3 text-xl font-semibold text-ink">
-                    Graphic Design, Posters &amp; Key Art
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    Commercial product campaigns, logo &amp; brand visuals, outdoor highway
-                    billboards, and theatrical movie posters crafted in Adobe Photoshop.
-                  </p>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Full Categorized Skills Matrix */}
+          <Reveal delay={0.08}>
+            <div className="mt-10 space-y-5 rounded-2xl border border-border bg-surface/90 p-6 backdrop-blur-xs md:p-7">
+              {SKILLS_MATRIX.map((row) => (
+                <div
+                  key={row.category}
+                  className="grid gap-2 border-b border-border/60 pb-4 last:border-b-0 last:pb-0 md:grid-cols-[170px_1fr] md:items-baseline"
+                >
+                  <span className="font-mono text-xs uppercase tracking-wide text-muted">
+                    {row.category}
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {row.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-border bg-canvas px-3.5 py-1 text-sm text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <p className="mt-5 font-mono text-xs text-muted">
-                  {graphicsWorks.length} curated artworks · Posters, Billboards &amp; Films →
+              ))}
+            </div>
+          </Reveal>
+
+          {/* Spoken Languages + Core Strengths Row */}
+          <Reveal delay={0.11}>
+            <div className="mt-6 grid gap-4 md:grid-cols-[1fr_1.7fr]">
+              <div className="rounded-2xl border border-border bg-surface/90 p-5 backdrop-blur-xs">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-muted">
+                  <Globe className="size-3.5 text-accent" />
+                  Spoken Languages
+                </div>
+                <div className="mt-4 space-y-3">
+                  {SPOKEN_LANGUAGES.map((sl) => (
+                    <div
+                      key={sl.name}
+                      className="flex items-center justify-between rounded-xl border border-border bg-canvas px-3.5 py-2.5"
+                    >
+                      <span className="text-sm font-semibold text-ink">{sl.name}</span>
+                      <span className="font-mono text-xs text-muted">{sl.level}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-border bg-surface/90 p-5 backdrop-blur-xs">
+                <p className="font-mono text-xs uppercase tracking-wide text-muted">
+                  Professional Strengths
                 </p>
-              </Link>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {STRENGTHS.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded-full border border-border bg-canvas px-3.5 py-1 text-xs text-ink"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* SECTION 01 PREVIEW — WEB DEVELOPMENT (Exact Aayush Bento Grid) */}
-      <section id="work" className="py-20 md:py-28">
+      {/* 4. PROJECTS SECTION — CLIENT-SERVED FIRST (TAWAKKAL ENGINEERING & PAK SHEERAZI), THEN OTHERS */}
+      <section id="work" className="py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-4 md:px-6">
           <Reveal>
             <div className="flex flex-wrap items-baseline justify-between gap-4">
@@ -309,8 +410,12 @@ export function HomePage() {
                   Section 01 · Web Development
                 </p>
                 <h2 className="mt-1 text-3xl font-semibold tracking-[-0.02em] text-ink md:text-4xl">
-                  Selected web work
+                  Client-served projects
                 </h2>
+                <p className="mt-2 max-w-[62ch] text-sm text-muted">
+                  Real production websites designed, engineered, and deployed for Karachi
+                  businesses — shown with their live original interfaces.
+                </p>
               </div>
               <Link
                 to="/web-development"
@@ -322,127 +427,150 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {/* Flagship wide card (md:col-span-3) */}
-            {flagshipProject && (
-              <Reveal className="group min-w-0 md:col-span-3">
-                <Link
-                  to={`/project/${flagshipProject.slug}`}
-                  className="relative grid gap-6 rounded-2xl border border-border bg-surface p-5 transition-[transform,box-shadow] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)] md:grid-cols-[1fr_1.3fr] md:items-center md:p-6"
-                >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h3 className="text-lg font-semibold text-ink">
-                        {flagshipProject.title}
-                      </h3>
-                      <StatusBadge
-                        status={flagshipProject.status}
-                        badge={flagshipProject.badge}
-                      />
-                    </div>
-                    <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink">
-                      {flagshipProject.summary}
-                    </p>
-                    <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted">
-                      {flagshipProject.problem}
-                    </p>
-                    <p className="mt-4 font-mono text-xs text-muted">
-                      {flagshipProject.techStack?.join('  ·  ')}
-                    </p>
-                    {flagshipProject.liveUrl && (
-                      <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs font-medium text-accent">
-                        {flagshipProject.liveUrl.replace('https://', '')}
-                        <ArrowUpRight className="size-3.5" />
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas">
-                    <img
-                      src={flagshipProject.coverUrl}
-                      alt={flagshipProject.title}
-                      loading="lazy"
-                      className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                </Link>
-              </Reveal>
-            )}
-
-            {/* 3-card row for Tawakkal Engineering, SmartSociety & Pak Sheerazi */}
-            {secondaryFeatured.map((proj, idx) => (
-              <Reveal key={proj.slug} delay={0.06 * (idx + 1)} className="group min-w-0">
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-5 transition-[transform,box-shadow] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+          {/* TWO FLAGSHIP CLIENT-SERVED PROJECTS: TAWAKKAL ENGINEERING & PAK SHEERAZI */}
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {clientProjects.map((proj, idx) => (
+              <Reveal key={proj.slug} delay={0.06 * idx} className="group min-w-0">
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-accent/25 bg-surface p-5 shadow-[0_2px_12px_rgba(37,99,235,0.04)] transition-[transform,box-shadow,border-color] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:border-accent/45 group-hover:shadow-[0_6px_22px_rgba(37,99,235,0.08)]">
                   <div>
                     <Link
                       to={`/project/${proj.slug}`}
-                      className="relative mb-4 block aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas"
+                      className="relative mb-5 block aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas"
                     >
                       <img
                         src={proj.coverUrl}
-                        alt={proj.title}
+                        alt={`${proj.title} live website UI`}
                         loading="lazy"
                         className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                     </Link>
-                    <div className="flex flex-wrap items-center gap-2">
+
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <StatusBadge status={proj.status} badge={proj.badge} client />
+                      <span className="font-mono text-xs text-muted">{proj.year}</span>
+                    </div>
+
+                    <Link to={`/project/${proj.slug}`}>
+                      <h3 className="mt-3 text-xl font-semibold text-ink transition-colors hover:text-accent">
+                        {proj.title}
+                      </h3>
+                    </Link>
+                    <p className="text-xs font-medium text-accent">{proj.subtitle}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">{proj.summary}</p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-border/70">
+                    <p className="font-mono text-[11px] text-muted">
+                      {proj.techStack?.slice(0, 4).join('  ·  ')}
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                       <Link
                         to={`/project/${proj.slug}`}
-                        className="text-lg font-semibold text-ink hover:text-accent"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-accent"
                       >
-                        {proj.title}
+                        Read case study →
                       </Link>
-                      <StatusBadge status={proj.status} badge={proj.badge} />
+                      {proj.liveUrl && (
+                        <a
+                          href={proj.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-cta-bg px-3.5 py-1.5 text-xs font-medium text-cta-fg transition-colors hover:bg-cta-hover"
+                        >
+                          Visit live site
+                          <ArrowUpRight className="size-3.5" />
+                        </a>
+                      )}
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{proj.summary}</p>
-                  </div>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
-                    <Link
-                      to={`/project/${proj.slug}`}
-                      className="font-mono text-xs text-muted hover:text-ink"
-                    >
-                      Case study →
-                    </Link>
-                    {proj.liveUrl && (
-                      <a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full bg-accent-wash px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-deep hover:underline"
-                      >
-                        Live site
-                        <ArrowUpRight className="size-3" />
-                      </a>
-                    )}
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
 
-          {/* More Builds & Upcoming Pipeline (exact Aayush "More builds" compact cards) */}
-          {moreBuilds.length > 0 && (
-            <div className="mt-10">
-              <Reveal>
-                <div className="mb-4 flex items-center justify-between">
-                  <h3 className="font-mono text-xs uppercase tracking-wide text-muted">
-                    Templates &amp; Upcoming Builds in Pipeline
+          {/* PLATFORM BUILDS & OTHER PROJECTS (SPORTS HUB, SMARTSOCIETY, BEN'S STORE, ETC.) */}
+          <div className="mt-14">
+            <Reveal>
+              <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-[-0.02em] text-ink">
+                    Platform builds &amp; upcoming systems
                   </h3>
+                  <p className="mt-1 text-sm text-muted">
+                    Full-stack multi-role platforms, storefronts, and upcoming engineering
+                    blueprints.
+                  </p>
                 </div>
-              </Reveal>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {moreBuilds.map((proj, idx) => (
-                  <Reveal key={proj.slug} delay={0.05 * idx} className="group">
-                    <Link
-                      to={`/project/${proj.slug}`}
-                      className="flex h-full flex-col rounded-2xl border border-border bg-surface p-5 transition-[transform,box-shadow] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
-                    >
-                      <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas">
+              </div>
+            </Reveal>
+
+            {/* Featured 2-col row: Sports Hub & SmartSociety */}
+            <div className="grid gap-4 md:grid-cols-2">
+              {highlightedBuilds.map((proj, idx) => (
+                <Reveal key={proj.slug} delay={0.05 * idx} className="group min-w-0">
+                  <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-5 transition-[transform,box-shadow] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+                    <div>
+                      <Link
+                        to={`/project/${proj.slug}`}
+                        className="relative mb-4 block aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas"
+                      >
                         <img
                           src={proj.coverUrl}
                           alt={proj.title}
                           loading="lazy"
-                          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                      </Link>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          to={`/project/${proj.slug}`}
+                          className="text-lg font-semibold text-ink hover:text-accent"
+                        >
+                          {proj.title}
+                        </Link>
+                        <StatusBadge status={proj.status} badge={proj.badge} />
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{proj.summary}</p>
+                    </div>
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
+                      <Link
+                        to={`/project/${proj.slug}`}
+                        className="font-mono text-xs text-muted hover:text-ink"
+                      >
+                        Case study →
+                      </Link>
+                      {proj.liveUrl && (
+                        <a
+                          href={proj.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full bg-accent-wash px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-deep hover:underline"
+                        >
+                          Live site
+                          <ArrowUpRight className="size-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            {/* Compact grid for Ben's Store, EventSphere, TechGrid, Computer Lab, Cricket Sim */}
+            {moreBuilds.length > 0 && (
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {moreBuilds.map((proj, idx) => (
+                  <Reveal key={proj.slug} delay={0.04 * idx} className="group">
+                    <Link
+                      to={`/project/${proj.slug}`}
+                      className="flex h-full flex-col rounded-2xl border border-border bg-surface p-4 transition-[transform,box-shadow] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
+                    >
+                      <div className="relative mb-3.5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-canvas">
+                        <img
+                          src={proj.coverUrl}
+                          alt={proj.title}
+                          loading="lazy"
+                          className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                         {proj.status === 'Coming Soon' && (
                           <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-border bg-surface/95 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-deep backdrop-blur-sm">
@@ -452,26 +580,26 @@ export function HomePage() {
                         )}
                       </div>
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="text-base font-semibold text-ink">{proj.title}</h4>
-                        <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-muted transition-colors group-hover:text-accent" />
+                        <h4 className="text-base font-semibold text-ink group-hover:text-accent">
+                          {proj.title}
+                        </h4>
+                        <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-muted group-hover:text-accent" />
                       </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                        {proj.summary}
-                      </p>
-                      <p className="mt-auto pt-4 font-mono text-xs text-muted">
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted">{proj.summary}</p>
+                      <p className="mt-auto pt-3 font-mono text-[11px] text-muted">
                         {proj.techStack?.slice(0, 3).join('  ·  ')}
                       </p>
                     </Link>
                   </Reveal>
                 ))}
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
 
-      {/* SECTION 02 PREVIEW — GRAPHIC DESIGN, POSTERS, BILLBOARDS & MOVIE KEY ART */}
-      <section id="graphics-preview" className="py-20 md:py-28">
+      {/* 5. SECTION 02 PREVIEW — GRAPHIC DESIGN, POSTERS, BILLBOARDS & MOVIE KEY ART */}
+      <section id="graphics-preview" className="py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-4 md:px-6">
           <Reveal>
             <div className="flex flex-wrap items-baseline justify-between gap-4">
@@ -493,16 +621,8 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.05}>
-            <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-muted">
-              A curated selection from my commercial visual design archive — spanning theatrical
-              movie posters, highway billboard mockups, product manipulation ads, and custom brand
-              visuals.
-            </p>
-          </Reveal>
-
           {/* Theatrical Movie Posters Strip */}
-          <div className="mt-10">
+          <div className="mt-8">
             <Reveal>
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-wide text-muted">
@@ -631,62 +751,36 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SKILLS & EXPERTISE MATRIX — Exact Aayush "Tools I work with" layout */}
-      <section id="skills" className="py-20 md:py-28">
-        <div className="mx-auto max-w-5xl px-4 md:px-6">
-          <Reveal>
-            <h2 className="text-3xl font-semibold tracking-[-0.02em] text-ink md:text-4xl">
-              Tools &amp; expertise
-            </h2>
-          </Reveal>
-
-          <Reveal delay={0.06}>
-            <div className="mt-10 space-y-6">
-              {SKILLS_MATRIX.map((row) => (
-                <div
-                  key={row.category}
-                  className="grid gap-2 md:grid-cols-[170px_1fr] md:items-baseline"
-                >
-                  <span className="font-mono text-xs uppercase tracking-wide text-muted">
-                    {row.category}
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {row.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* EDUCATION & CERTIFICATIONS — Exact Aayush hairline row style */}
-      <section id="background" className="py-20 md:py-28">
+      {/* 6. EDUCATION & CERTIFICATIONS */}
+      <section id="background" className="py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-4 md:px-6">
           <Reveal>
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <h2 className="text-3xl font-semibold tracking-[-0.02em] text-ink md:text-4xl">
                 Education &amp; certifications
               </h2>
-              <Link
-                to="/resume"
-                className="group flex items-center gap-1.5 text-sm font-medium text-accent"
-              >
-                Full CV view
-                <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
+              <div className="flex items-center gap-4">
+                <a
+                  href={profile.cvPdfUrl || '/Sabih_Uddin_Qureshi_CV.pdf'}
+                  download="Sabih_Uddin_Qureshi_CV.pdf"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                >
+                  <Download className="size-3.5" />
+                  Download PDF CV
+                </a>
+                <Link
+                  to="/resume"
+                  className="group flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink"
+                >
+                  Online CV
+                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
           </Reveal>
 
           <Reveal delay={0.06}>
-            <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-surface/85 backdrop-blur-xs">
+            <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-surface/90 backdrop-blur-xs">
               {EDUCATION.map((edu, idx) => (
                 <div
                   key={edu.degree}
@@ -706,11 +800,11 @@ export function HomePage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="mt-10">
-              <p className="mb-4 font-mono text-xs uppercase tracking-wide text-muted">
+            <div className="mt-8">
+              <p className="mb-3 font-mono text-xs uppercase tracking-wide text-muted">
                 Courses &amp; Technical Certifications
               </p>
-              <div className="overflow-hidden rounded-2xl border border-border bg-surface/85 backdrop-blur-xs">
+              <div className="overflow-hidden rounded-2xl border border-border bg-surface/90 backdrop-blur-xs">
                 {CERTIFICATIONS.map((cert, idx) => (
                   <div
                     key={cert.title}
@@ -738,29 +832,11 @@ export function HomePage() {
               </div>
             </div>
           </Reveal>
-
-          <Reveal delay={0.14}>
-            <div className="mt-10">
-              <p className="mb-3 font-mono text-xs uppercase tracking-wide text-muted">
-                Professional Strengths
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {STRENGTHS.map((s) => (
-                  <span
-                    key={s}
-                    className="rounded-full border border-border bg-surface px-3.5 py-1 text-xs text-muted"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* CONTACT SECTION — Exact Aayush 2-col layout + Firebase Direct Inquiry Form */}
-      <section id="contact" className="py-20 md:py-28">
+      {/* 7. CONTACT SECTION */}
+      <section id="contact" className="py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-4 md:px-6">
           <div className="grid items-start gap-12 lg:grid-cols-2">
             <div>

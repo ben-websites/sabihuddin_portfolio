@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowUpRight,
+  BadgeCheck,
+  Download,
   Mail,
   MapPin,
   Phone,
@@ -12,6 +14,7 @@ import {
   CERTIFICATIONS,
   EDUCATION,
   SKILLS_MATRIX,
+  SPOKEN_LANGUAGES,
   STRENGTHS,
 } from '../data/portfolioData';
 import { usePortfolio } from '../context/portfolioStore';
@@ -20,11 +23,22 @@ import { Reveal } from '../components/ui/MotionPrimitives';
 export function ResumePage() {
   const { profile, webProjects } = usePortfolio();
 
+  const clientProjects = webProjects.filter(
+    (p) =>
+      p.isClientProject ||
+      p.slug === 'tawakkal-engineering' ||
+      p.slug === 'pak-sheerazi'
+  );
+  const clientSlugs = new Set(clientProjects.map((p) => p.slug));
+  const otherProjects = webProjects.filter(
+    (p) => !clientSlugs.has(p.slug) && p.status !== 'Coming Soon'
+  );
+
   return (
     <div className="py-12 md:py-20">
       <div className="mx-auto max-w-4xl px-4 md:px-6">
         <Reveal>
-          <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
             <Link
               to="/"
               className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent"
@@ -32,14 +46,25 @@ export function ResumePage() {
               <ArrowLeft className="size-3.5" />
               Back to overview
             </Link>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-full bg-cta-bg px-5 py-2 text-xs font-medium text-cta-fg transition-colors hover:bg-cta-hover"
-            >
-              <Printer className="size-3.5" />
-              Print / Save PDF
-            </button>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={profile.cvPdfUrl || '/Sabih_Uddin_Qureshi_CV.pdf'}
+                download="Sabih_Uddin_Qureshi_CV.pdf"
+                className="inline-flex items-center gap-2 rounded-full bg-cta-bg px-5 py-2 text-xs font-medium text-cta-fg transition-colors hover:bg-cta-hover"
+              >
+                <Download className="size-3.5" />
+                Download Official CV (PDF)
+              </a>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
+              >
+                <Printer className="size-3.5" />
+                Print Page
+              </button>
+            </div>
           </div>
         </Reveal>
 
@@ -116,34 +141,32 @@ export function ResumePage() {
               </div>
             </div>
 
-            {/* Professional Profile */}
+            {/* Professional Summary */}
             <section className="border-b border-border py-7">
               <h2 className="font-mono text-xs uppercase tracking-wide text-muted">
-                Professional Profile
+                Professional Summary
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink">
-                Full-Stack Web Developer, Website Manager, and Graphic Designer with practical
-                hands-on experience across modern frontend and backend engineering as well as
-                commercial Adobe Photoshop design. Skilled in building responsive web applications,
-                REST APIs, database-driven systems, and e-commerce solutions using React,
-                JavaScript, HTML5, CSS3, PHP, Laravel, Node.js, Express, MySQL, SQL, MongoDB, and
-                Firebase. Comfortable taking a project from visual branding and UI development
-                through backend integration, database management, testing, troubleshooting, and
-                deployment. Also experienced with Shopify, e-commerce workflows, accounts knowledge,
-                and AI-powered development tools.
+                Results-driven Full-Stack Web Developer, Website Manager, and Visual Graphic
+                Designer with practical production experience delivering client websites, multi-role
+                web applications, REST APIs, serverless Firebase platforms, and commercial visual
+                branding. Proficient across React.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS,
+                Node.js, PHP, Laravel, PostgreSQL, MySQL/SQL, MongoDB, Firebase, Cloudinary, and
+                Shopify — plus Adobe Photoshop for product campaigns, outdoor billboards, brand
+                logos, and movie key art.
               </p>
             </section>
 
             {/* Core Technical Skills */}
             <section className="border-b border-border py-7">
               <h2 className="font-mono text-xs uppercase tracking-wide text-muted">
-                Core Technical &amp; Creative Skills
+                Programming Languages, Technical &amp; Creative Skills
               </h2>
               <div className="mt-4 space-y-3.5">
                 {SKILLS_MATRIX.map((group) => (
                   <div
                     key={group.category}
-                    className="grid gap-1 sm:grid-cols-[155px_1fr] sm:items-baseline"
+                    className="grid gap-1 sm:grid-cols-[165px_1fr] sm:items-baseline"
                   >
                     <span className="font-mono text-xs font-medium text-ink">
                       {group.category}
@@ -154,13 +177,14 @@ export function ResumePage() {
               </div>
             </section>
 
-            {/* Selected Projects */}
+            {/* Client-Served Production Projects */}
             <section className="border-b border-border py-7">
-              <h2 className="font-mono text-xs uppercase tracking-wide text-muted">
-                Selected Projects &amp; Upcoming Builds
+              <h2 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide text-accent">
+                <BadgeCheck className="size-3.5" />
+                Client-Served Production Projects
               </h2>
               <div className="mt-4 space-y-5">
-                {webProjects.map((p) => (
+                {clientProjects.map((p) => (
                   <div key={p.slug}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <Link
@@ -170,8 +194,45 @@ export function ResumePage() {
                         {p.title} — {p.subtitle}
                         <ArrowUpRight className="size-3.5 text-muted group-hover:text-accent print:hidden" />
                       </Link>
-                      <span className="font-mono text-xs text-accent-deep">
-                        {p.status} · {p.year}
+                      {p.liveUrl && (
+                        <a
+                          href={p.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-xs text-accent hover:underline"
+                        >
+                          {p.liveUrl.replace('https://', '')} · {p.year}
+                        </a>
+                      )}
+                    </div>
+                    <p className="mt-1 font-mono text-xs text-muted">
+                      {p.techStack?.join(' · ')}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.summary}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Selected Platform Projects */}
+            <section className="border-b border-border py-7">
+              <h2 className="font-mono text-xs uppercase tracking-wide text-muted">
+                Selected Full-Stack &amp; Platform Projects
+              </h2>
+              <div className="mt-4 space-y-5">
+                {otherProjects.map((p) => (
+                  <div key={p.slug}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <Link
+                        to={`/project/${p.slug}`}
+                        className="group inline-flex items-center gap-1.5 text-base font-semibold text-ink hover:text-accent"
+                      >
+                        {p.title} — {p.subtitle}
+                        <ArrowUpRight className="size-3.5 text-muted group-hover:text-accent print:hidden" />
+                      </Link>
+                      <span className="font-mono text-xs text-muted">
+                        {p.liveUrl ? `${p.liveUrl.replace('https://', '')} · ` : ''}
+                        {p.year}
                       </span>
                     </div>
                     <p className="mt-1 font-mono text-xs text-muted">
@@ -223,20 +284,36 @@ export function ResumePage() {
               </div>
             </section>
 
-            {/* Strengths */}
-            <section className="pt-7">
-              <h2 className="font-mono text-xs uppercase tracking-wide text-muted">
-                Professional Strengths
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {STRENGTHS.map((s) => (
-                  <span
-                    key={s}
-                    className="rounded-full border border-border bg-canvas px-3 py-1 text-xs text-ink"
-                  >
-                    {s}
-                  </span>
-                ))}
+            {/* Spoken Languages & Strengths */}
+            <section className="grid gap-6 pt-7 sm:grid-cols-2">
+              <div>
+                <h2 className="font-mono text-xs uppercase tracking-wide text-muted">
+                  Spoken Languages
+                </h2>
+                <ul className="mt-3 space-y-1.5 text-sm text-ink">
+                  {SPOKEN_LANGUAGES.map((l) => (
+                    <li key={l.name}>
+                      <span className="font-semibold">{l.name}:</span>{' '}
+                      <span className="text-muted">{l.level}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="font-mono text-xs uppercase tracking-wide text-muted">
+                  Professional Strengths
+                </h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {STRENGTHS.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded-full border border-border bg-canvas px-3 py-1 text-xs text-ink"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
               </div>
             </section>
           </div>
