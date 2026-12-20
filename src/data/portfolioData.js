@@ -387,7 +387,7 @@ export const DEFAULT_WEB_PROJECTS = [
     featured: false,
     sortOrder: 5,
     coverUrl:
-      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797418456/sabih-portfolio/projects/project-bens-store.jpg',
+      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797797549/sabih-portfolio/projects/live-bens-store.png',
     summary:
       'Multipurpose fashion & retail e-commerce storefront and role-based Admin management dashboard handling product catalogs, customer authentication, orders, and payment workflows end to end.',
     problem:
@@ -446,7 +446,7 @@ export const DEFAULT_WEB_PROJECTS = [
   {
     slug: 'techgrid',
     title: 'TechGrid',
-    subtitle: 'Technology Hardware Store UI Template',
+    subtitle: 'Technology Hardware Storefront & PC Builder',
     badge: 'Live · Storefront UI',
     status: 'UI Template',
     isClientProject: false,
@@ -455,7 +455,7 @@ export const DEFAULT_WEB_PROJECTS = [
     featured: false,
     sortOrder: 7,
     coverUrl:
-      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797418458/sabih-portfolio/projects/project-techgrid.jpg',
+      'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797797548/sabih-portfolio/projects/live-techgrid.png',
     summary:
       'Crisp, high-contrast technology storefront UI showcasing modern consumer electronics — built as a clean, database-ready React & Firestore starter architecture for rapid full-stack launches.',
     problem:
